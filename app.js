@@ -20,7 +20,8 @@ const STAMPS = ['⭐', '❄️', '🎄', '🎁', '🔔', '🕯️', '⛄', '🦌
 const state = { tool: 'brush', color: COLORS[0], stamp: STAMPS[0], size: 24, opacity: 1, solid: false };
 
 // ---------- History and autosave ----------
-const HISTORY_LIMIT = 25;
+// Each undo step is a full-size snapshot, so keep fewer of them on phones and tablets.
+const HISTORY_LIMIT = matchMedia('(pointer: coarse)').matches ? 8 : 25;
 const undoStack = [], redoStack = [];
 const snapshot = () => pctx.getImageData(0, 0, W, H);
 

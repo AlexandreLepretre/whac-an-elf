@@ -1,6 +1,7 @@
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 
+html, body { overscroll-behavior: none; }
 body {
   font-family: system-ui, sans-serif;
   /* Snow falling on a winter night */
@@ -95,13 +96,6 @@ output { float: right; opacity: .7; }
 #paint, #preview { pointer-events: none; }
 #outline { touch-action: none; cursor: crosshair; }
 
-@media (max-width: 700px) {
-  main { flex-direction: column-reverse; }
-  .toolbox { width: 100%; max-height: 40dvh; }
-  .grid { grid-template-columns: repeat(5, 1fr); }
-  .palette { grid-template-columns: repeat(9, 1fr); }
-}
-
 /* Santa fills whatever room is left beside the calendar. */
 .santa {
   flex: 1;
@@ -144,3 +138,60 @@ body { font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto San
 /* ---------- Snow (game step) ---------- */
 #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
 html[lang="ko"] { word-break: keep-all; }   /* wrap Korean between words, not inside them */
+
+/* ---------- Touch behaviour ---------- */
+body {
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button, input { touch-action: manipulation; }
+@media (pointer: coarse) {
+  button { min-height: 40px; }
+  input[type="range"] { height: 28px; }
+}
+
+/* ---------- Phone, portrait: calendar on top, a compact toolbox underneath ---------- */
+@media (max-width: 700px) and (orientation: portrait) {
+  header { padding: 6px 10px; gap: 6px; }
+  h1 { font-size: 1.05rem; }
+  .actions { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .actions::-webkit-scrollbar { display: none; }
+  .actions > * { flex-shrink: 0; }
+  .lang { order: -2; }
+  #next { order: -1; }     /* the main action stays in view; the rest scrolls */
+  button { padding: 6px 10px; }
+
+  main { flex-direction: column-reverse; }
+  .stage { padding: 8px; }
+  .santa { display: none; }
+
+  .toolbox { width: 100%; max-height: 36dvh; padding: 8px 10px; gap: 8px; }
+  .toolbox h2 { display: none; }
+  .toolbox .grid, .palette { display: flex; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  .toolbox .grid::-webkit-scrollbar, .palette::-webkit-scrollbar { display: none; }
+  .toolbox .grid button { flex: 0 0 60px; }
+  .palette { margin-bottom: 6px; }
+  .palette button { flex: 0 0 34px; width: 34px; min-height: 0; }
+  .toolbox > section:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .toolbox > section:last-child label.row { grid-column: 1 / -1; }
+}
+
+/* ---------- Phone, landscape: slim header, narrow toolbox beside the calendar ---------- */
+@media (orientation: landscape) and (max-height: 520px) {
+  header { padding: 4px 10px; flex-wrap: nowrap; gap: 8px; }
+  h1 { display: none; }
+  header { justify-content: flex-end; }
+  .actions { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  .lang { order: -2; }
+  #next { order: -1; }
+  .actions::-webkit-scrollbar { display: none; }
+  .actions > * { flex-shrink: 0; }
+  button { padding: 4px 8px; font-size: .85rem; min-height: 0; }
+
+  .stage { padding: 6px; }
+  .toolbox { width: 176px; padding: 8px; gap: 10px; }
+  .toolbox h2 { margin-bottom: 4px; }
+  .grid button { padding: 3px 0; font-size: 1rem; }
+  .palette { gap: 4px; }
+}

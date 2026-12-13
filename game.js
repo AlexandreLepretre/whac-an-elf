@@ -381,11 +381,12 @@ $('game').addEventListener('pointerdown', e => {
   const r = $('game').getBoundingClientRect();
   const x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
 
-  // The whole window counts as the target, which keeps fast taps forgiving.
+  // The whole window counts as the target, with extra slack for fingers.
+  const pad = matchMedia('(pointer: coarse)').matches ? 18 : 6;
   const hit = game.elves.find(el => {
     const w = WINDOWS[el.index];
     return visible(el) > 0.25 &&
-      x >= w.x - 6 && x <= w.x + w.w + 6 && y >= w.y - 6 && y <= w.y + w.h + 6;
+      x >= w.x - pad && x <= w.x + w.w + pad && y >= w.y - pad && y <= w.y + w.h + pad;
   });
   if (!hit) return;
 
