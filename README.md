@@ -1,0 +1,17 @@
+# Advent Calendar Studio
+
+A small web game about an advent calendar, in English and Korean.
+
+1. **Paint** the calendar with brushes, fill, shapes, stamps and more. Paint stays inside the lines and is saved in your browser.
+2. Press **Next** and **catch the elves** popping out of the windows. They get faster with every catch, while a gentle snow falls.
+
+No build step: open `index.html` in a browser.
+
+| File | What it does |
+| --- | --- |
+| `calendar.js` | The house outline and the 24 windows |
+| `app.js` | Painting tools, undo/redo, autosave |
+| `game.js` | The elf game and elf drawing |
+| `snow.js` | Snowfall with a gentle wind from the pointer |
+| `i18n.js` | English and Korean text |
+| `santa.svg` | The Santa-and-elves background |

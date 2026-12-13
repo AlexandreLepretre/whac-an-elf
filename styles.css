@@ -1,0 +1,146 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: system-ui, sans-serif;
+  /* Snow falling on a winter night */
+  background:
+    radial-gradient(circle, #fff 2px, #0000 3px) 0 0 / 130px 150px,
+    radial-gradient(circle, #ffffffaa 1.5px, #0000 2.5px) 45px 70px / 90px 110px,
+    linear-gradient(#0b1437, #24407a);
+  color: #f4efe4;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid #ffffff1f;
+}
+
+h1 { font: 600 1.3rem Georgia, serif; }
+h2 { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; margin-bottom: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: #ffffff14;
+  border: 1px solid #ffffff22;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #ffffff26; }
+button:disabled { opacity: .35; cursor: default; }
+button.primary { background: #c8102e; border-color: #c8102e; }
+button[aria-pressed="true"] { background: #f4efe4; color: #0b1437; }
+
+main { flex: 1; display: flex; min-height: 0; }
+
+.toolbox {
+  width: 236px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #6e1022e6;
+}
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.grid button { padding: 6px 0; font-size: 1.2rem; display: flex; flex-direction: column; align-items: center; }
+.grid span { font-size: .65rem; }
+
+.palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px; }
+.palette button { aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid #ffffff40; }
+.palette button:hover:not(:disabled) { background: var(--c); }
+.palette button { background: var(--c); }
+.palette button[aria-pressed="true"] { background: var(--c); border-color: #fff; box-shadow: 0 0 0 2px #e0b84c; }
+
+label { display: block; font-size: .85rem; margin-bottom: 8px; }
+label.row { display: flex; align-items: center; gap: 8px; }
+input[type="range"] { width: 100%; }
+output { float: right; opacity: .7; }
+
+.stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  container-type: size;
+}
+
+/* Largest 3:4 rectangle that fits in the stage. */
+.board {
+  position: relative;
+  flex-shrink: 0;
+  width: min(100cqw, 75cqh);
+  aspect-ratio: 3 / 4;
+  background: #fffdf8;
+  box-shadow: 0 12px 40px #0008;
+}
+.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#paint, #preview { pointer-events: none; }
+#outline { touch-action: none; cursor: crosshair; }
+
+@media (max-width: 700px) {
+  main { flex-direction: column-reverse; }
+  .toolbox { width: 100%; max-height: 40dvh; }
+  .grid { grid-template-columns: repeat(5, 1fr); }
+  .palette { grid-template-columns: repeat(9, 1fr); }
+}
+
+/* Santa fills whatever room is left beside the calendar. */
+.santa {
+  flex: 1;
+  min-width: 0;
+  max-width: 600px;
+  align-self: stretch;
+  background: url(santa.svg) bottom center / contain no-repeat;
+}
+
+/* ---------- Elf game ---------- */
+#game { pointer-events: none; touch-action: none; }
+body.playing #game { pointer-events: auto; cursor: pointer; }
+body.playing .toolbox, body.playing .actions > :not(.play-only):not(.lang) { display: none; }
+
+#hud {
+  position: absolute; top: 2%; left: 3%; right: 3%;
+  display: flex; justify-content: space-between; align-items: center;
+  pointer-events: none; font: 700 clamp(1.2rem, 4cqw, 2rem) Georgia, serif;
+  text-shadow: 0 2px 6px #000a;
+}
+#score { background: #0b1437d9; border-radius: 999px; padding: .1em .7em; }
+#score::before { content: '⭐ '; }
+#lives { background: #0b1437d9; border-radius: 999px; padding: .1em .5em; letter-spacing: .1em; }
+
+#card {
+  position: absolute; inset: 0; margin: auto; width: 78%; height: fit-content;
+  padding: 24px; text-align: center; border-radius: 16px;
+  background: #0b1437f2; box-shadow: 0 8px 30px #000a;
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
+}
+#card h2 { font: 700 1.8rem Georgia, serif; opacity: 1; text-transform: none; letter-spacing: 0; margin: 0; }
+#card button { font-size: 1.1rem; padding: 10px 24px; }
+
+/* ---------- Language switch ---------- */
+.lang { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #ffffff30; }
+.lang button { border: 0; border-radius: 0; padding: 6px 10px; }
+.lang button + button { border-left: 1px solid #ffffff30; }
+body { font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+
+/* ---------- Snow (game step) ---------- */
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+html[lang="ko"] { word-break: keep-all; }   /* wrap Korean between words, not inside them */

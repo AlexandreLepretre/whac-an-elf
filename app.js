@@ -1,0 +1,400 @@
+// Painting engine. Three stacked canvases: the paint layer, a preview layer for
+// the stroke in progress, and the outline on top so line art is never painted over.
+const $ = id => document.getElementById(id);
+const paint = $('paint'), preview = $('preview'), outline = $('outline');
+const W = paint.width, H = paint.height;
+const pctx = paint.getContext('2d', { willReadFrequently: true });
+const vctx = preview.getContext('2d');
+const octx = outline.getContext('2d', { willReadFrequently: true });
+
+drawOutline(octx);
+const lineArt = octx.getImageData(0, 0, W, H).data;
+
+const COLORS = [
+  '#c8102e', '#8b1e2d', '#f26b38', '#e0b84c', '#ffe066', '#ffffff',
+  '#1f6f43', '#0f3d2e', '#7bc47f', '#1d4e89', '#7ec8e3', '#12213f',
+  '#8e5aa8', '#f4a6b8', '#a0622d', '#e8c39e', '#9aa5ad', '#1a1a1a',
+];
+const STAMPS = ['⭐', '❄️', '🎄', '🎁', '🔔', '🕯️', '⛄', '🦌', '🎅', '🍬', '❤️', '🌟'];
+
+const state = { tool: 'brush', color: COLORS[0], stamp: STAMPS[0], size: 24, opacity: 1, solid: false };
+
+// ---------- History and autosave ----------
+const HISTORY_LIMIT = 25;
+const undoStack = [], redoStack = [];
+const snapshot = () => pctx.getImageData(0, 0, W, H);
+
+function remember(before = snapshot()) {
+  undoStack.push(before);
+  if (undoStack.length > HISTORY_LIMIT) undoStack.shift();
+  redoStack.length = 0;
+  updateHistoryButtons();
+}
+
+function travel(from, to) {
+  if (stroke || !from.length) return;
+  to.push(snapshot());
+  pctx.putImageData(from.pop(), 0, 0);
+  updateHistoryButtons();
+  save();
+}
+
+function updateHistoryButtons() {
+  $('undo').disabled = !undoStack.length;
+  $('redo').disabled = !redoStack.length;
+}
+
+// IndexedDB, because a painted canvas can exceed the localStorage quota.
+const db = new Promise((resolve, reject) => {
+  const req = indexedDB.open('advent-calendar', 1);
+  req.onupgradeneeded = () => req.result.createObjectStore('art');
+  req.onsuccess = () => resolve(req.result);
+  req.onerror = () => reject(req.error);
+});
+
+let saveTimer;
+let restored = false; // never overwrite the saved art before it has loaded
+
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(writeSave, 400);
+}
+// Stores raw pixels: encoding to PNG first can lag by seconds and lose work.
+async function writeSave() {
+  clearTimeout(saveTimer);
+  if (!restored) return save();
+  const store = (await db).transaction('art', 'readwrite').objectStore('art');
+  store.put(snapshot(), 'paint');
+}
+
+async function restore() {
+  const req = (await db).transaction('art').objectStore('art').get('paint');
+  req.onsuccess = async () => {
+    if (req.result) {
+      const image = await createImageBitmap(req.result);
+      // Draw underneath anything painted while the save was loading.
+      pctx.globalCompositeOperation = 'destination-over';
+      pctx.drawImage(image, 0, 0);
+      pctx.globalCompositeOperation = 'source-over';
+    }
+    restored = true;
+  };
+}
+
+// ---------- Drawing ----------
+let stroke = null; // { id, start, last, timer }
+
+function toCanvas(e) {
+  const r = outline.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+
+function styleContext(ctx) {
+  ctx.strokeStyle = ctx.fillStyle = state.color;
+  ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.lineWidth = state.tool === 'pencil' ? Math.max(1, state.size / 6) : state.size;
+}
+
+function segment(a, b) {
+  vctx.beginPath();
+  vctx.moveTo(a.x, a.y);
+  vctx.lineTo(b.x, b.y);
+  vctx.stroke();
+}
+
+function spray({ x, y }) {
+  const radius = state.size * 1.5;
+  for (let i = 0; i < state.size; i++) {
+    const a = Math.random() * 2 * Math.PI, r = Math.sqrt(Math.random()) * radius;
+    vctx.fillRect(x + r * Math.cos(a), y + r * Math.sin(a), 3, 3);
+  }
+}
+
+function shape(a, b) {
+  vctx.clearRect(0, 0, W, H);
+  if (state.tool === 'line') return segment(a, b);
+  vctx.beginPath();
+  if (state.tool === 'rect') {
+    vctx.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+  } else {
+    vctx.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2,
+      Math.abs(b.x - a.x) / 2, Math.abs(b.y - a.y) / 2, 0, 0, 2 * Math.PI);
+  }
+  state.solid ? vctx.fill() : vctx.stroke();
+}
+
+const isShape = () => ['line', 'rect', 'ellipse'].includes(state.tool);
+
+// Merge the preview layer into the paint layer.
+function commit() {
+  pctx.globalAlpha = state.opacity;
+  pctx.drawImage(preview, 0, 0);
+  pctx.globalAlpha = 1;
+  vctx.clearRect(0, 0, W, H);
+  preview.style.opacity = 1;
+}
+
+function erase(a, b) {
+  segment(a, b);
+  clipToArea();
+  pctx.globalCompositeOperation = 'destination-out';
+  pctx.globalAlpha = state.opacity;
+  pctx.drawImage(preview, 0, 0);
+  pctx.globalCompositeOperation = 'source-over';
+  pctx.globalAlpha = 1;
+  vctx.clearRect(0, 0, W, H);
+}
+
+function stamp({ x, y }) {
+  remember();
+  vctx.font = `${state.size * 4}px serif`;
+  vctx.textAlign = 'center';
+  vctx.textBaseline = 'middle';
+  vctx.fillText(state.stamp, x, y);
+  clipToArea();
+  commit();
+  save();
+}
+
+const isLine = i => lineArt[i * 4 + 3] > 128;
+
+// Pixel index under a point, or -1 if it is off the canvas or on a black line.
+function seedAt({ x, y }) {
+  x = Math.floor(x); y = Math.floor(y);
+  if (x < 0 || y < 0 || x >= W || y >= H) return -1;
+  return isLine(y * W + x) ? -1 : y * W + x;
+}
+
+// All pixels reachable from start without crossing a black line.
+function findRegion(start, matches = () => true) {
+  const filled = new Uint8Array(W * H);
+  const region = [start];
+  filled[start] = 1;
+  for (let k = 0; k < region.length; k++) {
+    const i = region[k], col = i % W;
+    for (const n of [col > 0 ? i - 1 : -1, col < W - 1 ? i + 1 : -1, i - W, i + W]) {
+      if (n >= 0 && n < W * H && !filled[n] && !isLine(n) && matches(n)) {
+        filled[n] = 1;
+        region.push(n);
+      }
+    }
+  }
+
+  // Grow by 2px, under the line art, so no pale fringe shows along the edges.
+  let edge = region.slice();
+  for (let pass = 0; pass < 2; pass++) {
+    const next = [];
+    for (const i of edge) {
+      for (const n of [i - 1, i + 1, i - W, i + W]) {
+        if (n >= 0 && n < W * H && !filled[n]) { filled[n] = 1; next.push(n); region.push(n); }
+      }
+    }
+    edge = next;
+  }
+  return region;
+}
+
+// Safeguard: each stroke is locked to the area where it started.
+const mask = Object.assign(document.createElement('canvas'), { width: W, height: H });
+const mctx = mask.getContext('2d');
+
+function lockTo(start) {
+  const image = mctx.createImageData(W, H);
+  for (const i of findRegion(start)) image.data[i * 4 + 3] = 255;
+  mctx.putImageData(image, 0, 0);
+}
+
+// Discard whatever the preview layer has outside the locked area.
+function clipToArea() {
+  vctx.globalCompositeOperation = 'destination-in';
+  vctx.drawImage(mask, 0, 0);
+  vctx.globalCompositeOperation = 'source-over';
+}
+
+// Flood fill bounded by the line art and by changes in painted colour.
+function floodFill(p) {
+  const start = seedAt(p);
+  if (start < 0) return;
+
+  const before = snapshot();
+  const image = snapshot();
+  const data = image.data, source = before.data;
+  const seed = source.slice(start * 4, start * 4 + 4);
+  const region = findRegion(start, i => {
+    for (let c = 0; c < 4; c++) {
+      if (Math.abs(source[i * 4 + c] - seed[c]) > 48) return false;
+    }
+    return true;
+  });
+
+  const rgb = [1, 3, 5].map(i => parseInt(state.color.slice(i, i + 2), 16));
+  const a = state.opacity;
+  for (const i of region) {
+    const p = i * 4;
+    const under = data[p + 3] / 255;
+    const out = a + under * (1 - a);
+    for (let c = 0; c < 3; c++) data[p + c] = (rgb[c] * a + data[p + c] * under * (1 - a)) / out;
+    data[p + 3] = out * 255;
+  }
+  remember(before);
+  pctx.putImageData(image, 0, 0);
+  save();
+}
+
+function pickColor({ x, y }) {
+  const [r, g, b, a] = pctx.getImageData(x, y, 1, 1).data;
+  if (a) setColor('#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join(''));
+  setTool('brush');
+}
+
+// ---------- Pointer input ----------
+outline.addEventListener('pointerdown', e => {
+  if (stroke || e.button !== 0) return;
+  const p = toCanvas(e);
+  if (state.tool === 'fill') return floodFill(p);
+  if (state.tool === 'picker') return pickColor(p);
+
+  const start = seedAt(p);
+  if (start < 0) return;
+  lockTo(start);
+  styleContext(vctx);
+  if (state.tool === 'stamp') return stamp(p);
+
+  outline.setPointerCapture(e.pointerId);
+  remember();
+  stroke = { id: e.pointerId, start: p, last: p };
+  // The eraser never shows its preview; it cuts straight into the paint.
+  preview.style.opacity = state.tool === 'eraser' ? 0 : state.opacity;
+
+  if (state.tool === 'eraser') erase(p, p);
+  else if (state.tool === 'spray') {
+    spray(p);
+    clipToArea();
+    stroke.timer = setInterval(() => { spray(stroke.last); clipToArea(); }, 40);
+  } else if (!isShape()) {
+    segment(p, p);
+    clipToArea();
+  }
+});
+
+outline.addEventListener('pointermove', e => {
+  if (stroke?.id !== e.pointerId) return;
+  const p = toCanvas(e);
+  if (state.tool === 'eraser') erase(stroke.last, p);
+  else {
+    if (isShape()) shape(stroke.start, p);
+    else if (state.tool === 'spray') spray(p);
+    else segment(stroke.last, p);
+    clipToArea();
+  }
+  stroke.last = p;
+});
+
+function endStroke(e) {
+  if (stroke?.id !== e.pointerId) return;
+  clearInterval(stroke.timer);
+  stroke = null;
+  commit();
+  save();
+}
+outline.addEventListener('pointerup', endStroke);
+outline.addEventListener('pointercancel', endStroke);
+
+// ---------- Toolbox ----------
+function press(container, match) {
+  for (const b of container.children) b.setAttribute('aria-pressed', match(b));
+}
+function setTool(tool) {
+  if (stroke) return;
+  state.tool = tool;
+  press($('tools'), b => b.dataset.tool === tool);
+  $('stamp-section').hidden = tool !== 'stamp';
+}
+function setColor(color) {
+  state.color = $('color').value = color;
+  press($('palette'), b => b.dataset.color === color);
+}
+function setSize(size) {
+  state.size = Math.min(120, Math.max(2, size));
+  $('size').value = state.size;
+  $('size-out').value = state.size + ' px';
+}
+
+function addButton(container, props, onClick) {
+  const b = Object.assign(document.createElement('button'), props);
+  b.addEventListener('click', onClick);
+  container.append(b);
+  return b;
+}
+for (const color of COLORS) {
+  const b = addButton($('palette'), { title: color }, () => setColor(color));
+  b.dataset.color = color;
+  b.style.setProperty('--c', color);
+  b.setAttribute('aria-label', color);
+}
+for (const s of STAMPS) {
+  addButton($('stamps'), { textContent: s }, () => {
+    state.stamp = s;
+    press($('stamps'), b => b.textContent === s);
+  });
+}
+press($('stamps'), b => b.textContent === state.stamp);
+
+$('tools').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) setTool(b.dataset.tool);
+});
+$('color').addEventListener('input', e => setColor(e.target.value));
+$('size').addEventListener('input', e => setSize(+e.target.value));
+$('opacity').addEventListener('input', e => {
+  state.opacity = e.target.value / 100;
+  $('opacity-out').value = e.target.value + '%';
+});
+$('solid').addEventListener('change', e => { state.solid = e.target.checked; });
+
+$('undo').addEventListener('click', () => travel(undoStack, redoStack));
+$('redo').addEventListener('click', () => travel(redoStack, undoStack));
+$('clear').addEventListener('click', () => {
+  if (!confirm(t('confirm.clear'))) return;
+  remember();
+  pctx.clearRect(0, 0, W, H);
+  save();
+});
+$('download').addEventListener('click', () => {
+  const out = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#fffdf8';
+  ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(paint, 0, 0);
+  ctx.drawImage(outline, 0, 0);
+  Object.assign(document.createElement('a'), {
+    href: out.toDataURL('image/png'), download: 'advent-calendar.png',
+  }).click();
+});
+
+const KEYS = { b: 'brush', p: 'pencil', a: 'spray', f: 'fill', e: 'eraser', i: 'picker', l: 'line', r: 'rect', o: 'ellipse', s: 'stamp' };
+document.addEventListener('keydown', e => {
+  if (document.body.classList.contains('playing')) return;
+  const key = e.key.toLowerCase();
+  if (e.metaKey || e.ctrlKey) {
+    if (key === 'z') e.shiftKey ? travel(redoStack, undoStack) : travel(undoStack, redoStack);
+    else if (key === 'y') travel(redoStack, undoStack);
+    else return;
+    e.preventDefault();
+  } else if (KEYS[key]) setTool(KEYS[key]);
+  else if (key === '[') setSize(state.size - 4);
+  else if (key === ']') setSize(state.size + 4);
+});
+
+// Flush a pending save if the tab is closed or hidden.
+document.addEventListener('visibilitychange', () => { if (document.hidden) writeSave(); });
+
+setTool(state.tool);
+setColor(state.color);
+setSize(state.size);
+$('opacity-out').value = '100%';
+updateHistoryButtons();
+restore();
+
+for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLanguage(b.dataset.lang));
+applyLanguage();
