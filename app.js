@@ -8,7 +8,13 @@ const vctx = preview.getContext('2d');
 const octx = outline.getContext('2d', { willReadFrequently: true });
 
 drawOutline(octx);
-const lineArt = octx.getImageData(0, 0, W, H).data;
+
+// Fill and the stay-inside-the-lines safeguard use the outline WITHOUT the numbers, so the
+// inside of a 0, 6, 8 or 9 counts as part of its window. The numbers stay visible on top.
+const wallsOnly = Object.assign(document.createElement('canvas'), { width: W, height: H });
+const wallsCtx = wallsOnly.getContext('2d', { willReadFrequently: true });
+drawOutline(wallsCtx, false);
+const lineArt = wallsCtx.getImageData(0, 0, W, H).data;
 
 const COLORS = [
   '#c8102e', '#8b1e2d', '#f26b38', '#e0b84c', '#ffe066', '#ffffff',

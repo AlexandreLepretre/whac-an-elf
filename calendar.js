@@ -14,7 +14,8 @@ const WINDOWS = (() => {
   return list;
 })();
 
-function drawOutline(ctx) {
+// withNumbers = false draws only the walls, roof and window frames (used for fill and clipping).
+function drawOutline(ctx, withNumbers = true) {
   ctx.save();
   ctx.strokeStyle = ctx.fillStyle = '#2b2320';
   ctx.lineWidth = 6;
@@ -61,6 +62,7 @@ function drawOutline(ctx) {
     }
     ctx.stroke();
     if (!door) ctx.strokeRect(x - 8, y + h, w + 16, 10); // sill
+    if (!withNumbers) continue;
     ctx.font = `bold ${door ? 72 : 48}px Georgia, serif`;
     ctx.fillText(day, x + w / 2, y + h / 2 + (door ? 10 : 0));
   }
