@@ -17,7 +17,7 @@
   <path d="M172 112Q190 20 280 30Q345 42 372 132L328 128Q315 85 305 112Z" fill="#c8102e"/>
   <rect x="164" y="98" width="152" height="30" rx="15" fill="#fff"/>
   <circle cx="360" cy="142" r="22" fill="#fff"/>
-  <g transform="translate(168 314) rotate(0) scale(1.0)">
+  <g transform="translate(168 314) rotate(-12) scale(1.0)">
     <path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#3cbf6a" stroke-width="9"/><circle cx="-38" cy="96" r="7.5" fill="#8d5524"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#3cbf6a" stroke-width="9"/><circle cx="38" cy="96" r="7.5" fill="#8d5524"/>
     <ellipse cx="0" cy="62" rx="26" ry="40" fill="#3cbf6a"/>
     <ellipse cx="0" cy="34" rx="15" ry="8" fill="#fff"/>
@@ -33,7 +33,7 @@
     <rect x="-34" y="-23" width="68" height="13" rx="6" fill="#fff"/>
     <circle cx="24" cy="-66" r="8" fill="#fff"/>
   </g>
-  <g transform="translate(312 314) rotate(0) scale(1.0)">
+  <g transform="translate(312 314) rotate(12) scale(1.0)">
     <path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#2aa9e0" stroke-width="9"/><circle cx="-38" cy="96" r="7.5" fill="#c68642"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#2aa9e0" stroke-width="9"/><circle cx="38" cy="96" r="7.5" fill="#c68642"/>
     <ellipse cx="0" cy="62" rx="26" ry="40" fill="#2aa9e0"/>
     <ellipse cx="0" cy="34" rx="15" ry="8" fill="#fff"/>
@@ -65,7 +65,7 @@
     <rect x="-34" y="-23" width="68" height="13" rx="6" fill="#fff"/>
     <circle cx="24" cy="-66" r="8" fill="#fff"/>
   </g>
-  <g transform="translate(180 420) rotate(0) scale(1.05)">
+  <g transform="translate(180 420) rotate(-7) scale(1.05)">
     <path d="M-31 -12C-50 10 -34 28 -46 48Q-28 56 -16 42L16 42Q28 56 46 48C34 28 50 10 31 -12Z" fill="#5a3a22"/>
     <path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#e0a82e" stroke-width="9"/><circle cx="-38" cy="96" r="7.5" fill="#f6d3b3"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#e0a82e" stroke-width="9"/><circle cx="38" cy="96" r="7.5" fill="#f6d3b3"/>
     <ellipse cx="0" cy="62" rx="26" ry="40" fill="#e0a82e"/>
@@ -81,7 +81,7 @@
     <rect x="-34" y="-23" width="68" height="13" rx="6" fill="#fff"/>
     <circle cx="24" cy="-66" r="8" fill="#fff"/>
   </g>
-  <g transform="translate(300 420) rotate(0) scale(1.05)">
+  <g transform="translate(300 420) rotate(8) scale(1.05)">
     <path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#1d4e89" stroke-width="9"/><circle cx="-38" cy="96" r="7.5" fill="#a9693c"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#1d4e89" stroke-width="9"/><circle cx="38" cy="96" r="7.5" fill="#a9693c"/>
     <ellipse cx="0" cy="62" rx="26" ry="40" fill="#1d4e89"/>
     <ellipse cx="0" cy="34" rx="15" ry="8" fill="#fff"/>
