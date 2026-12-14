@@ -464,7 +464,7 @@ $('download').addEventListener('click', () => {
   ctx.drawImage(numbersCanvas, 0, 0);
   ctx.drawImage(outline, 0, 0);
   Object.assign(document.createElement('a'), {
-    href: out.toDataURL('image/png'), download: 'advent-calendar.png',
+    href: out.toDataURL('image/png'), download: 'whac-an-elf.png',
   }).click();
 });
 

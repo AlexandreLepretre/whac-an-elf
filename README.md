@@ -1,6 +1,6 @@
-# Advent Calendar Studio
+# Whac-An-Elf 🎄
 
-A small web game about an advent calendar, in 11 languages (English, 中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو, 한국어). It starts in your browser's language, and the selector at the top overrides it.
+Whac-a-mole with Christmas elves: paint an advent calendar, then tap the elves popping out of its windows, faster and faster. Available in 12 languages (English, 中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو, 한국어, 日本語). It starts in your browser's language, and the selector at the top overrides it.
 
 1. **Paint** the calendar with brushes, fill, shapes, stamps and more. Paint stays inside the lines and is saved in your browser.
 2. Press **Next** and **catch the elves** popping out of the windows. They get faster with every catch, while a gentle snow falls.

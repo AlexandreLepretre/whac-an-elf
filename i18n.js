@@ -18,7 +18,7 @@ const LANGUAGES = [
 
 const STRINGS = {
   en: {
-    title: 'Advent Calendar Studio',
+    title: 'Whac-An-Elf',
     'toolbox': 'Toolbox',
     'back': '← Back to painting',
     'undo': '↶ Undo', 'undo.title': 'Undo (Ctrl/⌘+Z)',
@@ -48,7 +48,7 @@ const STRINGS = {
     'confirm.clear': 'Clear all your paint? You can still undo this.',
   },
   zh: {
-    title: '降临节日历工作室',
+    title: 'Whac-An-Elf',
     'toolbox': '工具箱',
     'back': '← 返回绘画',
     'undo': '↶ 撤销', 'undo.title': '撤销 (Ctrl/⌘+Z)',
@@ -78,7 +78,7 @@ const STRINGS = {
     'confirm.clear': '要清除所有涂色吗？你仍然可以撤销。',
   },
   hi: {
-    title: 'एडवेंट कैलेंडर स्टूडियो',
+    title: 'Whac-An-Elf',
     'toolbox': 'टूलबॉक्स',
     'back': '← पेंटिंग पर वापस',
     'undo': '↶ पूर्ववत करें', 'undo.title': 'पूर्ववत करें (Ctrl/⌘+Z)',
@@ -108,7 +108,7 @@ const STRINGS = {
     'confirm.clear': 'सारा रंग मिटा दें? आप इसे अब भी पूर्ववत कर सकते हैं।',
   },
   es: {
-    title: 'Estudio del Calendario de Adviento',
+    title: 'Whac-An-Elf',
     'toolbox': 'Herramientas',
     'back': '← Volver a pintar',
     'undo': '↶ Deshacer', 'undo.title': 'Deshacer (Ctrl/⌘+Z)',
@@ -138,7 +138,7 @@ const STRINGS = {
     'confirm.clear': '¿Borrar toda tu pintura? Todavía podrás deshacerlo.',
   },
   fr: {
-    title: 'Atelier du Calendrier de l’Avent',
+    title: 'Whac-An-Elf',
     'toolbox': 'Boîte à outils',
     'back': '← Retour à la peinture',
     'undo': '↶ Annuler', 'undo.title': 'Annuler (Ctrl/⌘+Z)',
@@ -168,7 +168,7 @@ const STRINGS = {
     'confirm.clear': 'Effacer toute votre peinture ? Vous pourrez encore annuler.',
   },
   ar: {
-    title: 'استوديو تقويم المجيء',
+    title: 'Whac-An-Elf',
     'toolbox': 'صندوق الأدوات',
     'back': '→ العودة إلى الرسم',
     'undo': '↷ تراجع', 'undo.title': 'تراجع (Ctrl/⌘+Z)',
@@ -198,7 +198,7 @@ const STRINGS = {
     'confirm.clear': 'هل تريد مسح كل ما رسمته؟ يمكنك التراجع عن ذلك.',
   },
   bn: {
-    title: 'অ্যাডভেন্ট ক্যালেন্ডার স্টুডিও',
+    title: 'Whac-An-Elf',
     'toolbox': 'টুলবক্স',
     'back': '← আঁকায় ফিরে যান',
     'undo': '↶ আগের অবস্থায়', 'undo.title': 'আগের অবস্থায় ফিরুন (Ctrl/⌘+Z)',
@@ -228,7 +228,7 @@ const STRINGS = {
     'confirm.clear': 'সব রং মুছে ফেলবেন? আপনি এখনও এটি আগের অবস্থায় ফেরাতে পারবেন।',
   },
   pt: {
-    title: 'Estúdio do Calendário do Advento',
+    title: 'Whac-An-Elf',
     'toolbox': 'Caixa de ferramentas',
     'back': '← Voltar a pintar',
     'undo': '↶ Desfazer', 'undo.title': 'Desfazer (Ctrl/⌘+Z)',
@@ -258,7 +258,7 @@ const STRINGS = {
     'confirm.clear': 'Apagar toda a sua pintura? Você ainda poderá desfazer.',
   },
   ru: {
-    title: 'Студия адвент-календаря',
+    title: 'Whac-An-Elf',
     'toolbox': 'Панель инструментов',
     'back': '← Вернуться к рисованию',
     'undo': '↶ Отменить', 'undo.title': 'Отменить (Ctrl/⌘+Z)',
@@ -288,7 +288,7 @@ const STRINGS = {
     'confirm.clear': 'Стереть весь рисунок? Это действие можно отменить.',
   },
   ur: {
-    title: 'ایڈونٹ کیلنڈر اسٹوڈیو',
+    title: 'Whac-An-Elf',
     'toolbox': 'ٹول باکس',
     'back': '→ واپس پینٹنگ پر',
     'undo': '↷ واپس', 'undo.title': 'واپس کریں (Ctrl/⌘+Z)',
@@ -318,7 +318,7 @@ const STRINGS = {
     'confirm.clear': 'ساری پینٹنگ مٹا دیں؟ آپ اسے اب بھی واپس لا سکتے ہیں۔',
   },
   ko: {
-    title: '어드벤트 캘린더 스튜디오',
+    title: 'Whac-An-Elf',
     'toolbox': '도구 상자',
     'back': '← 그림으로 돌아가기',
     'undo': '↶ 되돌리기', 'undo.title': '되돌리기 (Ctrl/⌘+Z)',
@@ -348,7 +348,7 @@ const STRINGS = {
     'confirm.clear': '그림을 모두 지울까요? 되돌리기로 다시 살릴 수 있어요.',
   },
   ja: {
-    title: 'アドベントカレンダー・スタジオ',
+    title: 'Whac-An-Elf',
     'toolbox': 'ツールボックス',
     'back': '← ぬり絵にもどる',
     'undo': '↶ 元に戻す', 'undo.title': '元に戻す (Ctrl/⌘+Z)',
