@@ -144,6 +144,15 @@ function styleContext(ctx) {
   ctx.lineWidth = state.tool === 'pencil' ? Math.max(1, state.size / 6) : state.size;
 }
 
+// Rainbow pen: the hue turns once round the colour wheel every 600 canvas px of stroke,
+// and carries on from where the last stroke finished.
+let rainbowHue = 0;
+function rainbowAdvance(a, b) {
+  if (state.tool !== 'rainbow') return;
+  rainbowHue = (rainbowHue + Math.hypot(b.x - a.x, b.y - a.y) * 0.6) % 360;
+  vctx.strokeStyle = vctx.fillStyle = `hsl(${rainbowHue} 100% 50%)`;
+}
+
 function segment(a, b) {
   vctx.beginPath();
   vctx.moveTo(a.x, a.y);
@@ -357,6 +366,7 @@ outline.addEventListener('pointerdown', e => {
     clipToArea();
     stroke.timer = setInterval(() => { emit(stroke.last); clipToArea(); }, 40);
   } else if (!isShape()) {
+    rainbowAdvance(p, p);
     segment(p, p);
     clipToArea();
   }
@@ -369,7 +379,7 @@ outline.addEventListener('pointermove', e => {
   else {
     if (isShape()) shape(stroke.start, p);
     else if (SPRAYS[state.tool]) SPRAYS[state.tool](p);
-    else segment(stroke.last, p);
+    else { rainbowAdvance(stroke.last, p); segment(stroke.last, p); }
     clipToArea();
   }
   stroke.last = p;
@@ -458,7 +468,7 @@ $('download').addEventListener('click', () => {
   }).click();
 });
 
-const KEYS = { b: 'brush', p: 'pencil', a: 'spray', g: 'glitter', f: 'fill', e: 'eraser', i: 'picker', l: 'line', r: 'rect', o: 'ellipse', s: 'stamp' };
+const KEYS = { b: 'brush', p: 'pencil', a: 'spray', g: 'glitter', w: 'rainbow', f: 'fill', e: 'eraser', i: 'picker', l: 'line', r: 'rect', o: 'ellipse', s: 'stamp' };
 document.addEventListener('keydown', e => {
   if (document.body.classList.contains('playing')) return;
   const key = e.key.toLowerCase();
