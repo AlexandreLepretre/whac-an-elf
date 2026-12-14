@@ -18,7 +18,8 @@ const LANGUAGES = [
 
 const STRINGS = {
   en: {
-    title: 'Whac-An-Elf',
+    game: 'Whac-An-Elf',
+    title: 'Whac-An-Elf (studio mode)',
     'toolbox': 'Toolbox',
     'back': '← Back to painting',
     'undo': '↶ Undo', 'undo.title': 'Undo (Ctrl/⌘+Z)',
@@ -48,7 +49,8 @@ const STRINGS = {
     'confirm.clear': 'Clear all your paint? You can still undo this.',
   },
   zh: {
-    title: 'Whac-An-Elf',
+    game: '瓦克-安-艾尔夫',
+    title: '瓦克-安-艾尔夫（工作室模式）',
     'toolbox': '工具箱',
     'back': '← 返回绘画',
     'undo': '↶ 撤销', 'undo.title': '撤销 (Ctrl/⌘+Z)',
@@ -78,7 +80,8 @@ const STRINGS = {
     'confirm.clear': '要清除所有涂色吗？你仍然可以撤销。',
   },
   hi: {
-    title: 'Whac-An-Elf',
+    game: 'व्हैक-ऐन-एल्फ',
+    title: 'व्हैक-ऐन-एल्फ (स्टूडियो मोड)',
     'toolbox': 'टूलबॉक्स',
     'back': '← पेंटिंग पर वापस',
     'undo': '↶ पूर्ववत करें', 'undo.title': 'पूर्ववत करें (Ctrl/⌘+Z)',
@@ -108,7 +111,8 @@ const STRINGS = {
     'confirm.clear': 'सारा रंग मिटा दें? आप इसे अब भी पूर्ववत कर सकते हैं।',
   },
   es: {
-    title: 'Whac-An-Elf',
+    game: 'Whac-An-Elf',
+    title: 'Whac-An-Elf (modo estudio)',
     'toolbox': 'Herramientas',
     'back': '← Volver a pintar',
     'undo': '↶ Deshacer', 'undo.title': 'Deshacer (Ctrl/⌘+Z)',
@@ -138,7 +142,8 @@ const STRINGS = {
     'confirm.clear': '¿Borrar toda tu pintura? Todavía podrás deshacerlo.',
   },
   fr: {
-    title: 'Whac-An-Elf',
+    game: 'Whac-An-Elf',
+    title: 'Whac-An-Elf (mode atelier)',
     'toolbox': 'Boîte à outils',
     'back': '← Retour à la peinture',
     'undo': '↶ Annuler', 'undo.title': 'Annuler (Ctrl/⌘+Z)',
@@ -168,7 +173,8 @@ const STRINGS = {
     'confirm.clear': 'Effacer toute votre peinture ? Vous pourrez encore annuler.',
   },
   ar: {
-    title: 'Whac-An-Elf',
+    game: 'واك-أن-إلف',
+    title: 'واك-أن-إلف (وضع الاستوديو)',
     'toolbox': 'صندوق الأدوات',
     'back': '→ العودة إلى الرسم',
     'undo': '↷ تراجع', 'undo.title': 'تراجع (Ctrl/⌘+Z)',
@@ -198,7 +204,8 @@ const STRINGS = {
     'confirm.clear': 'هل تريد مسح كل ما رسمته؟ يمكنك التراجع عن ذلك.',
   },
   bn: {
-    title: 'Whac-An-Elf',
+    game: 'হোয়াক-অ্যান-এল্ফ',
+    title: 'হোয়াক-অ্যান-এল্ফ (স্টুডিও মোড)',
     'toolbox': 'টুলবক্স',
     'back': '← আঁকায় ফিরে যান',
     'undo': '↶ আগের অবস্থায়', 'undo.title': 'আগের অবস্থায় ফিরুন (Ctrl/⌘+Z)',
@@ -228,7 +235,8 @@ const STRINGS = {
     'confirm.clear': 'সব রং মুছে ফেলবেন? আপনি এখনও এটি আগের অবস্থায় ফেরাতে পারবেন।',
   },
   pt: {
-    title: 'Whac-An-Elf',
+    game: 'Whac-An-Elf',
+    title: 'Whac-An-Elf (modo estúdio)',
     'toolbox': 'Caixa de ferramentas',
     'back': '← Voltar a pintar',
     'undo': '↶ Desfazer', 'undo.title': 'Desfazer (Ctrl/⌘+Z)',
@@ -258,7 +266,8 @@ const STRINGS = {
     'confirm.clear': 'Apagar toda a sua pintura? Você ainda poderá desfazer.',
   },
   ru: {
-    title: 'Whac-An-Elf',
+    game: 'Вак-Эн-Эльф',
+    title: 'Вак-Эн-Эльф (режим студии)',
     'toolbox': 'Панель инструментов',
     'back': '← Вернуться к рисованию',
     'undo': '↶ Отменить', 'undo.title': 'Отменить (Ctrl/⌘+Z)',
@@ -288,7 +297,8 @@ const STRINGS = {
     'confirm.clear': 'Стереть весь рисунок? Это действие можно отменить.',
   },
   ur: {
-    title: 'Whac-An-Elf',
+    game: 'واک-ان-ایلف',
+    title: 'واک-ان-ایلف (اسٹوڈیو موڈ)',
     'toolbox': 'ٹول باکس',
     'back': '→ واپس پینٹنگ پر',
     'undo': '↷ واپس', 'undo.title': 'واپس کریں (Ctrl/⌘+Z)',
@@ -318,7 +328,8 @@ const STRINGS = {
     'confirm.clear': 'ساری پینٹنگ مٹا دیں؟ آپ اسے اب بھی واپس لا سکتے ہیں۔',
   },
   ko: {
-    title: 'Whac-An-Elf',
+    game: '왝-언-엘프',
+    title: '왝-언-엘프 (스튜디오 모드)',
     'toolbox': '도구 상자',
     'back': '← 그림으로 돌아가기',
     'undo': '↶ 되돌리기', 'undo.title': '되돌리기 (Ctrl/⌘+Z)',
@@ -348,7 +359,8 @@ const STRINGS = {
     'confirm.clear': '그림을 모두 지울까요? 되돌리기로 다시 살릴 수 있어요.',
   },
   ja: {
-    title: 'Whac-An-Elf',
+    game: 'ワック・アン・エルフ',
+    title: 'ワック・アン・エルフ（スタジオモード）',
     'toolbox': 'ツールボックス',
     'back': '← ぬり絵にもどる',
     'undo': '↶ 元に戻す', 'undo.title': '元に戻す (Ctrl/⌘+Z)',
@@ -412,7 +424,7 @@ function applyLanguage() {
   const info = LANGUAGES.find(l => l.code === lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = info.rtl ? 'rtl' : 'ltr';
-  document.title = t('title');
+  document.title = t('game');
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
   for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
   for (const el of document.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label', t(el.dataset.i18nAria));

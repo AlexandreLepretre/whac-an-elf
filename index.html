@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1437">
   <title>Whac-An-Elf</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <h1 data-i18n="title">Whac-An-Elf</h1>
+    <h1 id="app-title" data-i18n="title">Whac-An-Elf (studio mode)</h1>
     <div class="actions">
       <div class="lang">
         <select id="lang-select" data-i18n-aria="language" aria-label="Language"></select>
@@ -79,7 +82,7 @@
           <span id="lives" data-i18n-aria="lives" aria-label="Lives left"></span>
         </div>
         <div id="card" hidden>
-          <div id="card-brand" hidden>🎄 <span data-i18n="title">Whac-An-Elf</span> 🎄</div>
+          <div id="card-brand" hidden>🎄 <span data-i18n="game">Whac-An-Elf</span> 🎄</div>
           <h2 id="card-title"></h2>
           <p id="card-text"></p>
           <button id="card-button" class="primary"></button>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#2b2320" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- pointy ears -->
+    <path d="M19 38 L3 28 L18 47 Z" fill="#f2c9a0"/>
+    <path d="M45 38 L61 28 L46 47 Z" fill="#f2c9a0"/>
+    <!-- face -->
+    <circle cx="32" cy="42" r="15.5" fill="#f7d9bd"/>
+    <!-- hat -->
+    <path d="M15.5 35 Q16 14 41 9 Q50 8 48.5 35 Z" fill="#d0132f"/>
+    <rect x="13.5" y="31" width="37" height="8.5" rx="4.25" fill="#fff"/>
+    <circle cx="44" cy="8.5" r="5" fill="#fff"/>
+  </g>
+  <!-- eyes, cheeks, smile -->
+  <circle cx="26" cy="46" r="2" fill="#2b2320"/>
+  <circle cx="38" cy="46" r="2" fill="#2b2320"/>
+  <circle cx="22.5" cy="51" r="2.6" fill="#f2a0a8" opacity=".85"/>
+  <circle cx="41.5" cy="51" r="2.6" fill="#f2a0a8" opacity=".85"/>
+  <path d="M27.5 52 Q32 56.5 36.5 52" fill="none" stroke="#2b2320" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
