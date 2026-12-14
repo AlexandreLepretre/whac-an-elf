@@ -159,6 +159,41 @@ function spray({ x, y }) {
   }
 }
 
+// Glitter: tiny flecks in shades of the chosen colour, with the odd white four-point sparkle.
+function mix(hex, other, amount) {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return `rgb(${c.map((v, i) => Math.round(v + (other[i] - v) * amount)).join(',')})`;
+}
+
+function glitter({ x, y }) {
+  const radius = state.size * 1.4;
+  const shades = [state.color, mix(state.color, [255, 255, 255], 0.5), mix(state.color, [255, 255, 255], 0.85), mix(state.color, [0, 0, 0], 0.3)];
+  for (let i = 0; i < Math.max(3, state.size / 1.1); i++) {
+    const a = Math.random() * 2 * Math.PI, r = Math.sqrt(Math.random()) * radius;
+    const px = x + r * Math.cos(a), py = y + r * Math.sin(a);
+    const size = 3 + Math.random() * 4;
+    vctx.save();
+    vctx.translate(px, py);
+    if (Math.random() < 0.12) {
+      vctx.fillStyle = '#fff';
+      const long = size * 2.2, thin = size * 0.35;
+      vctx.beginPath();
+      vctx.moveTo(0, -long); vctx.lineTo(thin, -thin); vctx.lineTo(long, 0); vctx.lineTo(thin, thin);
+      vctx.lineTo(0, long); vctx.lineTo(-thin, thin); vctx.lineTo(-long, 0); vctx.lineTo(-thin, -thin);
+      vctx.closePath();
+      vctx.fill();
+    } else {
+      vctx.fillStyle = shades[Math.floor(Math.random() * shades.length)];
+      vctx.rotate(Math.random() * Math.PI);
+      vctx.fillRect(-size / 2, -size / 2, size, size * (0.5 + Math.random() * 0.5));
+    }
+    vctx.restore();
+  }
+}
+
+// Spray and glitter keep emitting while the pointer is held down.
+const SPRAYS = { spray, glitter };
+
 function shape(a, b) {
   vctx.clearRect(0, 0, W, H);
   if (state.tool === 'line') return segment(a, b);
@@ -316,10 +351,11 @@ outline.addEventListener('pointerdown', e => {
   preview.style.opacity = state.tool === 'eraser' ? 0 : state.opacity;
 
   if (state.tool === 'eraser') erase(p, p);
-  else if (state.tool === 'spray') {
-    spray(p);
+  else if (SPRAYS[state.tool]) {
+    const emit = SPRAYS[state.tool];
+    emit(p);
     clipToArea();
-    stroke.timer = setInterval(() => { spray(stroke.last); clipToArea(); }, 40);
+    stroke.timer = setInterval(() => { emit(stroke.last); clipToArea(); }, 40);
   } else if (!isShape()) {
     segment(p, p);
     clipToArea();
@@ -332,7 +368,7 @@ outline.addEventListener('pointermove', e => {
   if (state.tool === 'eraser') erase(stroke.last, p);
   else {
     if (isShape()) shape(stroke.start, p);
-    else if (state.tool === 'spray') spray(p);
+    else if (SPRAYS[state.tool]) SPRAYS[state.tool](p);
     else segment(stroke.last, p);
     clipToArea();
   }
@@ -422,7 +458,7 @@ $('download').addEventListener('click', () => {
   }).click();
 });
 
-const KEYS = { b: 'brush', p: 'pencil', a: 'spray', f: 'fill', e: 'eraser', i: 'picker', l: 'line', r: 'rect', o: 'ellipse', s: 'stamp' };
+const KEYS = { b: 'brush', p: 'pencil', a: 'spray', g: 'glitter', f: 'fill', e: 'eraser', i: 'picker', l: 'line', r: 'rect', o: 'ellipse', s: 'stamp' };
 document.addEventListener('keydown', e => {
   if (document.body.classList.contains('playing')) return;
   const key = e.key.toLowerCase();
