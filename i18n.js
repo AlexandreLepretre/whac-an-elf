@@ -1,4 +1,4 @@
-// Languages: the ten most widely spoken in the world, plus Korean.
+// Languages: the ten most widely spoken in the world, plus Korean and Japanese.
 // Elements opt in with data-i18n (text), data-i18n-title and data-i18n-aria.
 // The text is written without plural forms ("Caught: {n}") so it reads right for any number.
 const LANGUAGES = [
@@ -13,6 +13,7 @@ const LANGUAGES = [
   { code: 'ru', name: 'Русский' },
   { code: 'ur', name: 'اردو', rtl: true },
   { code: 'ko', name: '한국어' },
+  { code: 'ja', name: '日本語' },
 ];
 
 const STRINGS = {
@@ -345,6 +346,36 @@ const STRINGS = {
     'over.best': ' 최고 기록: {n}명.',
     'over.button': '다시 하기',
     'confirm.clear': '그림을 모두 지울까요? 되돌리기로 다시 살릴 수 있어요.',
+  },
+  ja: {
+    title: 'アドベントカレンダー・スタジオ',
+    'toolbox': 'ツールボックス',
+    'back': '← ぬり絵にもどる',
+    'undo': '↶ 元に戻す', 'undo.title': '元に戻す (Ctrl/⌘+Z)',
+    'redo': '↷ やり直す', 'redo.title': 'やり直す (Ctrl/⌘+Shift+Z)',
+    'clear': 'ぜんぶ消す',
+    'download': 'PNGをダウンロード',
+    'next': '次へ ➜', 'next.title': 'ぬり終わった？ エルフゲームで遊ぼう',
+    'tools': 'ツール',
+    'tool.brush': 'ブラシ', 'tool.pencil': '鉛筆', 'tool.spray': 'スプレー', 'tool.fill': '塗りつぶし',
+    'tool.eraser': '消しゴム', 'tool.picker': 'スポイト', 'tool.line': '直線', 'tool.rect': '四角形',
+    'tool.ellipse': '楕円', 'tool.stamp': 'スタンプ',
+    'stamps': 'スタンプ',
+    'colour': '色', 'custom': 'カスタム',
+    'options': 'オプション', 'size': 'サイズ', 'opacity': '不透明度', 'solid': '塗りつぶしの図形',
+    'canvas': 'アドベントカレンダーの描画エリア',
+    'santa': 'エルフたちを抱きしめるサンタ',
+    'lives': '残りライフ',
+    'language': '言語',
+    'start.title': 'エルフをつかまえろ！',
+    'start.text': '窓からエルフが顔を出したらタップ！ つかまえるたびにスピードアップ。3人逃がしたらゲームオーバーです。',
+    'start.button': 'スタート',
+    'over.title': 'ゲームオーバー！',
+    'over.caught': 'エルフを{n}人つかまえました。',
+    'over.record': ' 新記録！ 🎉',
+    'over.best': ' ベスト: {n}人。',
+    'over.button': 'もう一度',
+    'confirm.clear': 'ぬった絵をぜんぶ消しますか？ 元に戻すこともできます。',
   },
 };
 
