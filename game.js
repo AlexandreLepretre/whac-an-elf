@@ -33,7 +33,7 @@ function enterGame() {
   snow.start();
   document.body.classList.add('playing');
   $('back').hidden = false;
-  showCard(() => ({ title: t('start.title'), text: t('start.text'), button: t('start.button') }));
+  showCard(() => ({ brand: true, title: t('start.title'), text: t('start.text'), button: t('start.button') }));
 }
 
 function leaveGame() {
@@ -55,7 +55,8 @@ function showCard(view) {
 }
 function renderCard() {
   if (!cardView) return;
-  const { title, text, button } = cardView();
+  const { brand = false, title, text, button } = cardView();
+  $('card-brand').hidden = !brand;
   $('card-title').textContent = title;
   $('card-text').textContent = text;
   $('card-button').textContent = button;

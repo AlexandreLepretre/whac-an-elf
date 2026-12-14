@@ -25,7 +25,7 @@ header {
   border-bottom: 1px solid #ffffff1f;
 }
 
-h1 { font: 600 1.3rem Georgia, serif; }
+h1 { font: 700 1.6rem Georgia, serif; color: #ffd24a; text-shadow: 0 2px 0 #7a1020; }
 h2 { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; margin-bottom: 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -125,7 +125,9 @@ body.playing .toolbox, body.playing .actions > :not(.play-only):not(.lang) { dis
   padding: 24px; text-align: center; border-radius: 16px;
   background: #0b1437f2; box-shadow: 0 8px 30px #000a;
   display: flex; flex-direction: column; gap: 12px; align-items: center;
+  container-type: inline-size;
 }
+#card-brand { font: 700 min(2.4rem, 9cqw) Georgia, serif; white-space: nowrap; color: #ffd24a; text-shadow: 0 2px 0 #7a1020, 0 0 18px #ffd24a66; line-height: 1.1; }
 #card h2 { font: 700 1.8rem Georgia, serif; opacity: 1; text-transform: none; letter-spacing: 0; margin: 0; }
 #card button { font-size: 1.1rem; padding: 10px 24px; }
 
@@ -157,7 +159,7 @@ button, input { touch-action: manipulation; }
 /* ---------- Phone, portrait: calendar on top, a compact toolbox underneath ---------- */
 @media (max-width: 700px) and (orientation: portrait) {
   header { padding: 6px 10px; gap: 6px; }
-  h1 { font-size: 1.05rem; }
+  h1 { font-size: 1.3rem; }
   .actions { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
   .actions::-webkit-scrollbar { display: none; }
   .actions > * { flex-shrink: 0; }
@@ -183,8 +185,11 @@ button, input { touch-action: manipulation; }
 /* ---------- Phone, landscape: slim header, narrow toolbox beside the calendar ---------- */
 @media (orientation: landscape) and (max-height: 520px) {
   header { padding: 4px 10px; flex-wrap: nowrap; gap: 8px; }
-  h1 { display: none; }
-  header { justify-content: flex-end; }
+  h1 { font-size: 1.1rem; margin-right: auto; white-space: nowrap; }
+  #card { width: 90%; padding: 10px 12px; gap: 6px; }
+  #card h2 { font-size: 1.15rem; }
+  #card p { font-size: .8rem; margin: 0; line-height: 1.25; }
+  #card button { font-size: .95rem; padding: 6px 18px; }
   .actions { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
   .lang { order: -2; }
   #next { order: -1; }
