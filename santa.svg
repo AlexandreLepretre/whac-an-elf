@@ -100,7 +100,6 @@
   <!-- shoulder cuddlers -->
   <g transform="translate(94 216) rotate(16) scale(0.95)">
     <path d="M-31 -12C-50 10 -34 28 -46 48Q-28 56 -16 42L16 42Q28 56 46 48C34 28 50 10 31 -12Z" fill="#c8561e"/>
-    <path d="M-10 92V122" fill="none" stroke="#2b2320" stroke-width="16"/><path d="M-10 92V122" fill="none" stroke="#1d4e89" stroke-width="10"/><g transform="translate(-10 0) scale(-1 1)"><path d="M-8 118h16v8q8 -2 15 3q-1 8 -12 8h-19z" fill="#5a3a22"/></g><path d="M10 92V122" fill="none" stroke="#2b2320" stroke-width="16"/><path d="M10 92V122" fill="none" stroke="#1d4e89" stroke-width="10"/><g transform="translate(10 0) scale(1 1)"><path d="M-8 118h16v8q8 -2 15 3q-1 8 -12 8h-19z" fill="#5a3a22"/></g>
     <path d="M-13 52Q-50 46 -54 14" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M-13 52Q-50 46 -54 14" fill="none" stroke="#2aa9e0" stroke-width="9"/><circle cx="-54" cy="14" r="7.5" fill="#f6d3b3"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M13 52Q42 64 38 96" fill="none" stroke="#2aa9e0" stroke-width="9"/><circle cx="38" cy="96" r="7.5" fill="#f6d3b3"/>
     <ellipse cx="0" cy="62" rx="26" ry="40" fill="#2aa9e0"/>
     <ellipse cx="0" cy="34" rx="15" ry="8" fill="#fff"/>
@@ -116,7 +115,6 @@
     <circle cx="24" cy="-66" r="8" fill="#fff"/>
   </g>
   <g transform="translate(386 216) rotate(-16) scale(0.95)">
-    <path d="M-10 92V122" fill="none" stroke="#2b2320" stroke-width="16"/><path d="M-10 92V122" fill="none" stroke="#1f6f43" stroke-width="10"/><g transform="translate(-10 0) scale(-1 1)"><path d="M-8 118h16v8q8 -2 15 3q-1 8 -12 8h-19z" fill="#5a3a22"/></g><path d="M10 92V122" fill="none" stroke="#2b2320" stroke-width="16"/><path d="M10 92V122" fill="none" stroke="#1f6f43" stroke-width="10"/><g transform="translate(10 0) scale(1 1)"><path d="M-8 118h16v8q8 -2 15 3q-1 8 -12 8h-19z" fill="#5a3a22"/></g>
     <path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M-13 52Q-42 64 -38 96" fill="none" stroke="#3cbf6a" stroke-width="9"/><circle cx="-38" cy="96" r="7.5" fill="#8d5524"/><path d="M13 52Q50 46 54 14" fill="none" stroke="#2b2320" stroke-width="15"/><path d="M13 52Q50 46 54 14" fill="none" stroke="#3cbf6a" stroke-width="9"/><circle cx="54" cy="14" r="7.5" fill="#8d5524"/>
     <ellipse cx="0" cy="62" rx="26" ry="40" fill="#3cbf6a"/>
     <ellipse cx="0" cy="34" rx="15" ry="8" fill="#fff"/>
