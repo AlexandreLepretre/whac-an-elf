@@ -9,12 +9,52 @@ const octx = outline.getContext('2d', { willReadFrequently: true });
 
 drawOutline(octx);
 
-// Fill and the stay-inside-the-lines safeguard use the outline WITHOUT the numbers, so the
-// inside of a 0, 6, 8 or 9 counts as part of its window. The numbers stay visible on top.
-const wallsOnly = Object.assign(document.createElement('canvas'), { width: W, height: H });
-const wallsCtx = wallsOnly.getContext('2d', { willReadFrequently: true });
-drawOutline(wallsCtx, false);
-const lineArt = wallsCtx.getImageData(0, 0, W, H).data;
+// Walls only: the numbers are their own layer, so the inside of a 0, 6, 8 or 9 is part of its window.
+const lineArt = octx.getImageData(0, 0, W, H).data;
+
+// ---------- Numbers that stay readable ----------
+const numbersCanvas = $('numbers'), nctx = numbersCanvas.getContext('2d');
+const BOARD = [255, 253, 248], DARK = '#2b2320', LIGHT = '#ffffff';
+
+const linear = c => (c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const luminance = (r, g, b) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+const DARK_LUM = luminance(0x2b, 0x23, 0x20);
+
+// The pixels (as offsets inside the window's rectangle) that a window's number covers,
+// with a little margin so the digit's edges count too. Worked out once per window.
+const glyphMasks = new Map();
+function glyphMask(w) {
+  if (glyphMasks.has(w)) return glyphMasks.get(w);
+  const c = Object.assign(document.createElement('canvas'), { width: w.w, height: w.h });
+  const g = c.getContext('2d', { willReadFrequently: true });
+  const spot = numberSpot(w);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = spot.font; g.fillStyle = g.strokeStyle = '#000'; g.lineWidth = 6; g.lineJoin = 'round';
+  g.fillText(w.day, spot.x - w.x, spot.y - w.y);
+  g.strokeText(w.day, spot.x - w.x, spot.y - w.y);
+  const d = g.getImageData(0, 0, w.w, w.h).data, mask = [];
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0) mask.push(i);
+  glyphMasks.set(w, mask);
+  return mask;
+}
+
+// Black or white, whichever contrasts better with the paint right behind the digits.
+function numberColour(w) {
+  const d = pctx.getImageData(w.x, w.y, w.w, w.h).data, mask = glyphMask(w);
+  let sum = 0;
+  for (const i of mask) {
+    const a = d[i + 3] / 255;                      // unpainted shows the pale board
+    const mix = c => d[i + c] * a + BOARD[c] * (1 - a);
+    sum += luminance(mix(0), mix(1), mix(2));
+  }
+  const L = sum / mask.length;
+  return (L + 0.05) / (DARK_LUM + 0.05) >= 1.05 / (L + 0.05) ? DARK : LIGHT;
+}
+
+function refreshNumbers() {
+  nctx.clearRect(0, 0, W, H);
+  drawNumbers(nctx, numberColour);
+}
 
 const COLORS = [
   '#c8102e', '#8b1e2d', '#f26b38', '#e0b84c', '#ffe066', '#ffffff',
@@ -63,6 +103,7 @@ let saveTimer;
 let restored = false; // never overwrite the saved art before it has loaded
 
 function save() {
+  refreshNumbers();           // every paint change ends here, so the numbers follow the paint
   clearTimeout(saveTimer);
   saveTimer = setTimeout(writeSave, 400);
 }
@@ -83,6 +124,7 @@ async function restore() {
       pctx.globalCompositeOperation = 'destination-over';
       pctx.drawImage(image, 0, 0);
       pctx.globalCompositeOperation = 'source-over';
+      refreshNumbers();
     }
     restored = true;
   };
@@ -373,6 +415,7 @@ $('download').addEventListener('click', () => {
   ctx.fillStyle = '#fffdf8';
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(paint, 0, 0);
+  ctx.drawImage(numbersCanvas, 0, 0);
   ctx.drawImage(outline, 0, 0);
   Object.assign(document.createElement('a'), {
     href: out.toDataURL('image/png'), download: 'advent-calendar.png',
@@ -396,6 +439,7 @@ document.addEventListener('keydown', e => {
 // Flush a pending save if the tab is closed or hidden.
 document.addEventListener('visibilitychange', () => { if (document.hidden) writeSave(); });
 
+refreshNumbers();
 setTool(state.tool);
 setColor(state.color);
 setSize(state.size);

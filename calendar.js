@@ -14,8 +14,9 @@ const WINDOWS = (() => {
   return list;
 })();
 
-// withNumbers = false draws only the walls, roof and window frames (used for fill and clipping).
-function drawOutline(ctx, withNumbers = true) {
+// The walls, roof and window frames. The numbers are a separate layer (drawNumbers), so
+// they never act as walls for Fill and so their colour can follow the paint behind them.
+function drawOutline(ctx) {
   ctx.save();
   ctx.strokeStyle = ctx.fillStyle = '#2b2320';
   ctx.lineWidth = 6;
@@ -47,8 +48,6 @@ function drawOutline(ctx, withNumbers = true) {
   path([[110, 500], [110, 1520], [1090, 1520], [1090, 500]]); ctx.stroke();
   path([[20, 1520], [1180, 1520]]); ctx.stroke();
 
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
   for (const { day, x, y, w, h } of WINDOWS) {
     const door = day === 24;
     ctx.beginPath();
@@ -62,9 +61,26 @@ function drawOutline(ctx, withNumbers = true) {
     }
     ctx.stroke();
     if (!door) ctx.strokeRect(x - 8, y + h, w + 16, 10); // sill
-    if (!withNumbers) continue;
-    ctx.font = `bold ${door ? 72 : 48}px Georgia, serif`;
-    ctx.fillText(day, x + w / 2, y + h / 2 + (door ? 10 : 0));
+  }
+  ctx.restore();
+}
+
+// Where and how a window's number is drawn.
+function numberSpot(w) {
+  const door = w.day === 24;
+  return { font: `bold ${door ? 72 : 48}px Georgia, serif`, x: w.x + w.w / 2, y: w.y + w.h / 2 + (door ? 10 : 0) };
+}
+
+// colourFor(window) returns the colour to draw that window's number in.
+function drawNumbers(ctx, colourFor) {
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (const window of WINDOWS) {
+    const spot = numberSpot(window);
+    ctx.fillStyle = colourFor(window);
+    ctx.font = spot.font;
+    ctx.fillText(window.day, spot.x, spot.y);
   }
   ctx.restore();
 }
