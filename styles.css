@@ -102,7 +102,7 @@ output { float: inline-end; opacity: .7; direction: ltr; unicode-bidi: isolate; 
   min-width: 0;
   max-width: 600px;
   align-self: stretch;
-  background: url(santa.svg) bottom center / contain no-repeat;
+  background: url(santa.webp) bottom center / contain no-repeat;
 }
 
 /* ---------- Elf game ---------- */

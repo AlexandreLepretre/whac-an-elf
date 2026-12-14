@@ -14,4 +14,4 @@ No build step: open `index.html` in a browser.
 | `game.js` | The elf game and elf drawing |
 | `snow.js` | Snowfall with a gentle wind from the pointer |
 | `i18n.js` | The translations and the language selector |
-| `santa.svg` | The Santa-and-elves background |
+| `santa.webp` | The Santa-and-elves picture beside the calendar (web-sized; `santa-and-elves-nano-banana.png` is the full-size original) |
