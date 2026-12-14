@@ -69,7 +69,7 @@ main { flex: 1; display: flex; min-height: 0; }
 label { display: block; font-size: .85rem; margin-bottom: 8px; }
 label.row { display: flex; align-items: center; gap: 8px; }
 input[type="range"] { width: 100%; }
-output { float: right; opacity: .7; }
+output { float: inline-end; opacity: .7; direction: ltr; unicode-bidi: isolate; }   /* "24 px" stays in order in right-to-left languages */
 
 .stage {
   flex: 1;
@@ -129,11 +129,14 @@ body.playing .toolbox, body.playing .actions > :not(.play-only):not(.lang) { dis
 #card h2 { font: 700 1.8rem Georgia, serif; opacity: 1; text-transform: none; letter-spacing: 0; margin: 0; }
 #card button { font-size: 1.1rem; padding: 10px 24px; }
 
-/* ---------- Language switch ---------- */
-.lang { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #ffffff30; }
-.lang button { border: 0; border-radius: 0; padding: 6px 10px; }
-.lang button + button { border-left: 1px solid #ffffff30; }
-body { font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+/* ---------- Language selector ---------- */
+.lang select {
+  font: inherit; color: inherit; cursor: pointer;
+  background: #ffffff14; border: 1px solid #ffffff30; border-radius: 8px; padding: 6px 10px;
+}
+.lang select:hover { background: #ffffff26; }
+.lang select option { color: #111; background: #fff; }
+body { font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'PingFang SC', 'Microsoft YaHei', 'Kohinoor Devanagari', 'Bangla Sangam MN', 'Geeza Pro', sans-serif; }
 
 /* ---------- Snow (game step) ---------- */
 #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }

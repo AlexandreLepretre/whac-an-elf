@@ -447,5 +447,5 @@ $('opacity-out').value = '100%';
 updateHistoryButtons();
 restore();
 
-for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLanguage(b.dataset.lang));
+initLanguageSelect();
 applyLanguage();

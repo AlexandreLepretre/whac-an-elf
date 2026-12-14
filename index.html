@@ -11,9 +11,8 @@
   <header>
     <h1 data-i18n="title">Advent Calendar Studio</h1>
     <div class="actions">
-      <div class="lang" role="group" data-i18n-aria="language" aria-label="Language">
-        <button data-lang="en" aria-pressed="true">EN</button>
-        <button data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+      <div class="lang">
+        <select id="lang-select" data-i18n-aria="language" aria-label="Language"></select>
       </div>
       <button id="back" class="play-only" data-i18n="back" hidden>← Back to painting</button>
       <button id="undo" data-i18n="undo" data-i18n-title="undo.title" title="Undo (Ctrl/⌘+Z)">↶ Undo</button>
