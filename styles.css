@@ -106,6 +106,8 @@ output { float: inline-end; opacity: .7; direction: ltr; unicode-bidi: isolate; 
   background: url(santa.webp) bottom center / contain no-repeat;
 }
 
+#next { text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+
 /* ---------- Elf game ---------- */
 #game { pointer-events: none; touch-action: none; }
 body.playing #game { pointer-events: auto; cursor: pointer; }
