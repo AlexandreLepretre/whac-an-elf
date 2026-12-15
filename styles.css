@@ -106,7 +106,24 @@ output { float: inline-end; opacity: .7; direction: ltr; unicode-bidi: isolate; 
   background: url(santa.webp) bottom center / contain no-repeat;
 }
 
-#next { text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+/* The main call to action: a rainbow that slides across the button, which also pulses and wiggles. */
+#next {
+  text-transform: uppercase; letter-spacing: .06em; font-weight: 800; font-size: 1.05rem;
+  color: #fff; text-shadow: 0 1px 3px #000c, 0 0 2px #0008;
+  border: 2px solid #fff; padding-inline: 18px;
+  background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #ffe14a, #3ddc84, #2ec4f1, #8e5aff, #ff3b5c) 0 0 / 200% 100% repeat-x;
+  box-shadow: 0 0 12px #ffffff90, 0 0 26px #ff9f1c80;
+  animation: next-rainbow 3.5s linear infinite, next-pulse 1.8s ease-in-out infinite;
+}
+#next:hover:not(:disabled) { filter: brightness(1.15) saturate(1.2); animation-play-state: running; }
+#next:active { transform: scale(.96); animation: next-rainbow 3.5s linear infinite; }
+@keyframes next-rainbow { to { background-position-x: 200%; } }
+@keyframes next-pulse {
+  0%, 100% { transform: scale(1) rotate(0); box-shadow: 0 0 10px #ffffff80, 0 0 22px #ff9f1c70; }
+  40% { transform: scale(1.08) rotate(-1.5deg); box-shadow: 0 0 16px #ffffffc0, 0 0 34px #2ec4f190; }
+  70% { transform: scale(1.04) rotate(1.5deg); box-shadow: 0 0 14px #ffffffa0, 0 0 30px #8e5aff80; }
+}
+@media (prefers-reduced-motion: reduce) { #next, #next:active { animation: none; } }
 
 /* ---------- Elf game ---------- */
 #game { pointer-events: none; touch-action: none; }
@@ -163,7 +180,7 @@ button, input { touch-action: manipulation; }
 @media (max-width: 700px) and (orientation: portrait) {
   header { padding: 6px 10px; gap: 6px; }
   h1 { font-size: 1.1rem; line-height: 1.2; }
-  .actions { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .actions { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; padding: 8px 6px; margin: -8px -6px; }  /* room for the pulsing button's glow */
   .actions::-webkit-scrollbar { display: none; }
   .actions > * { flex-shrink: 0; }
   .lang { order: -2; }
@@ -193,7 +210,7 @@ button, input { touch-action: manipulation; }
   #card h2 { font-size: 1.15rem; }
   #card p { font-size: .8rem; margin: 0; line-height: 1.25; }
   #card button { font-size: .95rem; padding: 6px 18px; }
-  .actions { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  .actions { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; padding: 8px 6px; margin: -8px -6px; }
   .lang { order: -2; }
   #next { order: -1; }
   .actions::-webkit-scrollbar { display: none; }
