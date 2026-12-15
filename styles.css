@@ -64,6 +64,7 @@ main { flex: 1; display: flex; min-height: 0; }
 .palette button { aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid #ffffff40; }
 .palette button:hover:not(:disabled) { background: var(--c); }
 .palette button { background: var(--c); }
+.palette button.metal { border-color: #ffffff80; }
 .palette button[aria-pressed="true"] { background: var(--c); border-color: #fff; box-shadow: 0 0 0 2px #e0b84c; }
 
 label { display: block; font-size: .85rem; margin-bottom: 8px; }

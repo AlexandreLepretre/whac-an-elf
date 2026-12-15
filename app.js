@@ -60,11 +60,46 @@ const COLORS = [
   '#c8102e', '#8b1e2d', '#f26b38', '#e0b84c', '#ffe066', '#ffffff',
   '#1f6f43', '#0f3d2e', '#7bc47f', '#1d4e89', '#7ec8e3', '#12213f',
   '#8e5aa8', '#f4a6b8', '#a0622d', '#e8c39e', '#9aa5ad', '#1a1a1a',
-  '#4a2814',
+  '#4a2814', '#4b1f6f', '#c2185b', '#ffb066', 'metal:gold', 'metal:silver',
 ];
+
+// Shiny metals: instead of one flat colour they paint with diagonal bands of light and dark,
+// plus a few sparkles, fixed to the canvas so every stroke catches the same "light".
+const METALS = {
+  gold: { base: '#d4a017', stops: [[0, '#8a6414'], [.18, '#e8c14a'], [.3, '#fff2b0'], [.42, '#d4a017'], [.62, '#9a7016'], [.78, '#f0cf63'], [.88, '#fff6c8'], [1, '#8a6414']] },
+  silver: { base: '#aab2b9', stops: [[0, '#7d858c'], [.2, '#d5dbe0'], [.32, '#ffffff'], [.45, '#aab2b9'], [.65, '#868e95'], [.8, '#dfe4e8'], [.9, '#ffffff'], [1, '#7d858c']] },
+};
+const TILE = 256;
+const metalTiles = {};
+function metalTile(name) {
+  if (metalTiles[name]) return metalTiles[name];
+  const { stops } = METALS[name];
+  const canvas = Object.assign(document.createElement('canvas'), { width: TILE, height: TILE });
+  const cx = canvas.getContext('2d');
+  const image = cx.createImageData(TILE, TILE);
+  const parse = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  let seed = 7;
+  const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let y = 0; y < TILE; y++) {
+    for (let x = 0; x < TILE; x++) {
+      const t = ((x + y) % TILE) / TILE;                       // bands run diagonally and repeat seamlessly
+      let k = 1;
+      while (stops[k][0] < t) k++;
+      const [t0, c0] = stops[k - 1], [t1, c1] = stops[k];
+      const f = (t - t0) / (t1 - t0), a = parse(c0), b = parse(c1);
+      const sparkle = random() < 0.004 ? 90 : 0;               // a few bright specks
+      const p = (y * TILE + x) * 4;
+      for (let c = 0; c < 3; c++) image.data[p + c] = Math.min(255, a[c] + (b[c] - a[c]) * f + sparkle);
+      image.data[p + 3] = 255;
+    }
+  }
+  cx.putImageData(image, 0, 0);
+  return (metalTiles[name] = { canvas, data: image.data });
+}
+const metalCss = name => `linear-gradient(135deg, ${METALS[name].stops.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', ')})`;
 const STAMPS = ['⭐', '❄️', '🎄', '🎁', '🔔', '🕯️', '⛄', '🦌', '🎅', '🍬', '❤️', '🌟'];
 
-const state = { tool: 'brush', color: COLORS[0], stamp: STAMPS[0], size: 24, opacity: 1, solid: false };
+const state = { tool: 'brush', metal: null, color: COLORS[0], stamp: STAMPS[0], size: 24, opacity: 1, solid: false };
 
 // ---------- History and autosave ----------
 // Each undo step is a full-size snapshot, so keep fewer of them on phones and tablets.
@@ -140,7 +175,7 @@ function toCanvas(e) {
 }
 
 function styleContext(ctx) {
-  ctx.strokeStyle = ctx.fillStyle = state.color;
+  ctx.strokeStyle = ctx.fillStyle = state.metal ? ctx.createPattern(metalTile(state.metal).canvas, 'repeat') : state.color;
   ctx.lineCap = ctx.lineJoin = 'round';
   ctx.lineWidth = state.tool === 'pencil' ? Math.max(1, state.size / 6) : state.size;
 }
@@ -322,11 +357,16 @@ function floodFill(p) {
   });
 
   const rgb = [1, 3, 5].map(i => parseInt(state.color.slice(i, i + 2), 16));
+  const tile = state.metal && metalTile(state.metal).data;
   const a = state.opacity;
   for (const i of region) {
     const p = i * 4;
     const under = data[p + 3] / 255;
     const out = a + under * (1 - a);
+    if (tile) {                                               // metals take their colour from the pattern
+      const t = (((i / W) | 0) % TILE * TILE + (i % W) % TILE) * 4;
+      rgb[0] = tile[t]; rgb[1] = tile[t + 1]; rgb[2] = tile[t + 2];
+    }
     for (let c = 0; c < 3; c++) data[p + c] = (rgb[c] * a + data[p + c] * under * (1 - a)) / out;
     data[p + 3] = out * 255;
   }
@@ -407,7 +447,9 @@ function setTool(tool) {
   $('stamp-section').hidden = tool !== 'stamp';
 }
 function setColor(color) {
-  state.color = $('color').value = color;
+  const metal = color.startsWith('metal:') ? color.slice(6) : null;
+  state.metal = metal;
+  state.color = $('color').value = metal ? METALS[metal].base : color;
   press($('palette'), b => b.dataset.color === color);
 }
 function setSize(size) {
@@ -425,8 +467,15 @@ function addButton(container, props, onClick) {
 for (const color of COLORS) {
   const b = addButton($('palette'), { title: color }, () => setColor(color));
   b.dataset.color = color;
-  b.style.setProperty('--c', color);
-  b.setAttribute('aria-label', color);
+  if (color.startsWith('metal:')) {
+    const name = color.slice(6);
+    b.style.setProperty('--c', metalCss(name));
+    b.dataset.i18nTitle = b.dataset.i18nAria = 'colour.' + name;
+    b.classList.add('metal');
+  } else {
+    b.style.setProperty('--c', color);
+    b.setAttribute('aria-label', color);
+  }
 }
 for (const s of STAMPS) {
   addButton($('stamps'), { textContent: s }, () => {
