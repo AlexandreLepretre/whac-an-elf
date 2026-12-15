@@ -60,7 +60,7 @@ const COLORS = [
   '#8b1e2d', '#c8102e', '#ffb066', '#f26b38', '#ffe066', '#e0b84c',
   'metal:gold', '#7bc47f', '#1f6f43', '#0f3d2e', '#7ec8e3', '#1d4e89',
   '#12213f', '#8e5aa8', '#4b1f6f', '#f4a6b8', '#c2185b', '#ffffff',
-  '#9aa5ad', 'metal:silver', '#e8c39e', '#a0622d', '#4a2814', '#1a1a1a',
+  '#9aa5ad', 'metal:silver', '#e8c39e', '#a0622d', '#633a1e', '#1a1a1a',
 ];
 
 // Shiny metals: instead of one flat colour they paint with diagonal bands of light and dark,
