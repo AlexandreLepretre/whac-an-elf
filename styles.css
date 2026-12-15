@@ -204,13 +204,3 @@ button, input { touch-action: manipulation; }
   .grid button { padding: 3px 0; font-size: 1rem; }
   .palette { gap: 4px; }
 }
-
-/* ---------- TEMPORARY colour-order lab (remove with colour-lab.js) ---------- */
-#colour-lab { position: fixed; right: 10px; bottom: 10px; z-index: 50; width: 250px; background: #0b1437f2;
-  color: #fff; border: 1px solid #ffffff40; border-radius: 12px; padding: 8px 10px; font-size: .85rem; box-shadow: 0 6px 20px #0008; }
-#colour-lab summary { cursor: pointer; font-weight: 600; }
-#colour-lab textarea { width: 100%; margin-top: 6px; font: .72rem ui-monospace, monospace; background: #00000055; color: #fff; border: 1px solid #ffffff30; border-radius: 6px; resize: none; }
-#colour-lab .lab-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
-body.playing #colour-lab { display: none; }
-#palette.lab-reorder button { touch-action: none; cursor: grab; outline: 2px dashed #ffffff80; outline-offset: 2px; }
-#palette.lab-reorder button.lab-drag { cursor: grabbing; transform: scale(1.25); z-index: 2; box-shadow: 0 4px 12px #0008; }

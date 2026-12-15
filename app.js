@@ -57,10 +57,10 @@ function refreshNumbers() {
 }
 
 const COLORS = [
-  '#c8102e', '#8b1e2d', '#f26b38', '#e0b84c', '#ffe066', '#ffffff',
-  '#1f6f43', '#0f3d2e', '#7bc47f', '#1d4e89', '#7ec8e3', '#12213f',
-  '#8e5aa8', '#f4a6b8', '#a0622d', '#e8c39e', '#9aa5ad', '#1a1a1a',
-  '#4a2814', '#4b1f6f', '#c2185b', '#ffb066', 'metal:gold', 'metal:silver',
+  '#8b1e2d', '#c8102e', '#ffb066', '#f26b38', '#ffe066', '#e0b84c',
+  'metal:gold', '#7bc47f', '#1f6f43', '#0f3d2e', '#7ec8e3', '#1d4e89',
+  '#12213f', '#8e5aa8', '#4b1f6f', '#f4a6b8', '#c2185b', '#ffffff',
+  '#9aa5ad', 'metal:silver', '#e8c39e', '#a0622d', '#4a2814', '#1a1a1a',
 ];
 
 // Shiny metals: instead of one flat colour they paint with diagonal bands of light and dark,
@@ -99,7 +99,7 @@ function metalTile(name) {
 const metalCss = name => `linear-gradient(135deg, ${METALS[name].stops.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', ')})`;
 const STAMPS = ['⭐', '❄️', '🎄', '🎁', '🔔', '🕯️', '⛄', '🦌', '🎅', '🍬', '❤️', '🌟'];
 
-const state = { tool: 'brush', metal: null, color: COLORS[0], stamp: STAMPS[0], size: 24, opacity: 1, solid: false };
+const state = { tool: 'brush', metal: null, color: '#c8102e', stamp: STAMPS[0], size: 24, opacity: 1, solid: false };
 
 // ---------- History and autosave ----------
 // Each undo step is a full-size snapshot, so keep fewer of them on phones and tablets.
