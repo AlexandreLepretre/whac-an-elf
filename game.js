@@ -73,7 +73,7 @@ function renderCard() {
 document.addEventListener('languagechange', renderCard);
 
 function startGame() {
-  Object.assign(game, { running: true, score: 0, misses: 0, elves: [], sparks: [], sinceSpawn: 0, last: performance.now() });
+  Object.assign(game, { running: true, score: 0, misses: 0, elves: [], sparks: [], sinceSpawn: 2000, last: performance.now() });
   $('card').hidden = true;
   $('hud').hidden = false;
   updateHud();
@@ -99,9 +99,17 @@ function updateHud() {
 }
 
 // ---------- Elves ----------
+// How long an elf stays visible, and how often a new one opens a window. Spawning is a pure
+// timer: it never looks at how many elves are showing or at whether you just whacked one.
+// The cadence is one elf per "lifetime" (so one at a time at the start, as before), shortened by
+// the pace, and by the number of simultaneous elves, which grows by 1 every 20 points (max 3).
+const lifetime = () => { const f = pace(); return (450 * f + 100) + (1400 * f + 350) + (350 * f + 100); };
+const spawnEvery = () => lifetime() / Math.min(3, 1 + Math.floor(game.score / 20));
+
 function spawn() {
   const taken = new Set(game.elves.map(e => e.index));
   const free = WINDOWS.map((_, i) => i).filter(i => !taken.has(i) && i !== game.lastWindow);
+  if (!free.length) return false;
   const index = free[Math.floor(Math.random() * free.length)];
   const f = pace();
   game.lastWindow = index;
@@ -111,6 +119,7 @@ function spawn() {
     look: LOOKS[Math.floor(Math.random() * LOOKS.length)],
     hat: Math.random() < 0.5 ? '#c8102e' : '#1f6f43',
   });
+  return true;
 }
 
 const visible = e => e.phase === 'up' ? 1 : e.phase === 'rise' ? ease(e.t / e.rise) : ease(1 - e.t / e.sink);
@@ -347,10 +356,10 @@ function tick(now) {
 
   if (game.running) {
     game.sinceSpawn += dt;
-    const concurrent = Math.min(3, 1 + Math.floor(game.score / 20));
-    if (game.elves.length < concurrent && game.sinceSpawn > 700 * pace() + 200) {
-      spawn();
-      game.sinceSpawn = 0;
+    const every = spawnEvery();
+    if (game.sinceSpawn >= every) {
+      if (spawn()) game.sinceSpawn -= every;     // keep the rhythm steady; if no window is free, try again next frame
+      else game.sinceSpawn = every;
     }
 
     for (const e of game.elves) {
