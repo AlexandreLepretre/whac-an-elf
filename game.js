@@ -19,7 +19,7 @@ const MAX_MISSES = 3;
 
 const game = {
   running: false, score: 0, misses: 0, elves: [], sparks: [], floaters: [],
-  sinceSpawn: 0, lastWindow: -1, last: 0, frame: 0,
+  sinceSpawn: 0, gapFactor: 1, lastWindow: -1, last: 0, frame: 0,
   best: +localStorage.getItem('elf-best') || 0,
 };
 
@@ -28,6 +28,10 @@ const game = {
 //  - crowd: the spawn rate keeps rising by one extra elf per lifetime for every 50 points.
 // Sooner or later new elves arrive faster than anyone can tap them, and the 3 strikes run out.
 const PACE_PER_POINT = 0.97;
+// Each wait for the next elf is random: anywhere from (1 - SPAWN_JITTER) to (1 + SPAWN_JITTER) times
+// the level's average gap, so the average, and the difficulty, stay the same but it's less predictable.
+const SPAWN_JITTER = 0.4;
+const gapFactor = () => 1 - SPAWN_JITTER + 2 * SPAWN_JITTER * Math.random();
 const POINTS_PER_EXTRA_ELF = 50;
 const pace = () => Math.pow(PACE_PER_POINT, game.score);
 const ease = t => t * t * (3 - 2 * t);
@@ -78,7 +82,7 @@ function renderCard() {
 document.addEventListener('languagechange', renderCard);
 
 function startGame() {
-  Object.assign(game, { running: true, score: 0, misses: 0, elves: [], sparks: [], floaters: [], sinceSpawn: 2000, last: performance.now() });
+  Object.assign(game, { running: true, score: 0, misses: 0, elves: [], sparks: [], floaters: [], sinceSpawn: 2000, gapFactor: 1, last: performance.now() });
   $('card').hidden = true;
   $('hud').hidden = false;
   resetLives();
@@ -417,10 +421,11 @@ function tick(now) {
 
   if (game.running) {
     game.sinceSpawn += dt;
-    const every = spawnEvery();
-    for (let n = 0; n < 4 && game.sinceSpawn >= every; n++) {   // a very fast pace may need several per frame
-      if (spawn()) game.sinceSpawn -= every;     // keep the rhythm steady
-      else { game.sinceSpawn = every; break; }   // every window busy: try again next frame
+    for (let n = 0; n < 4; n++) {                // a very fast pace may need several per frame
+      const wait = spawnEvery() * game.gapFactor;
+      if (game.sinceSpawn < wait) break;
+      if (spawn()) { game.sinceSpawn -= wait; game.gapFactor = gapFactor(); }
+      else { game.sinceSpawn = wait; break; }    // every window busy: try again next frame
     }
 
     for (const e of game.elves) {
