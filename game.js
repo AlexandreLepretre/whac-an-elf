@@ -470,13 +470,18 @@ $('game').addEventListener('pointerdown', e => {
   const r = $('game').getBoundingClientRect();
   const x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
 
-  // The whole window counts as the target, with extra slack for fingers.
-  const pad = matchMedia('(pointer: coarse)').matches ? 18 : 6;
-  const hit = game.elves.find(el => {
+  // Generous targets: the whole window counts, plus a margin around it measured in real screen
+  // pixels (bigger for a finger than for a mouse), and an elf can be caught from the moment it
+  // starts to peek out. Where two windows' margins overlap, the nearest window wins.
+  const marginPx = e.pointerType === 'mouse' ? 6 : 16;
+  const margin = marginPx * W / r.width;
+  let hit = null, nearest = Infinity;
+  for (const el of game.elves) {
+    if (visible(el) <= 0.08) continue;
     const w = WINDOWS[el.index];
-    return visible(el) > 0.25 &&
-      x >= w.x - pad && x <= w.x + w.w + pad && y >= w.y - pad && y <= w.y + w.h + pad;
-  });
+    const gap = Math.hypot(Math.max(w.x - x, 0, x - (w.x + w.w)), Math.max(w.y - y, 0, y - (w.y + w.h)));
+    if (gap <= margin && gap < nearest) { nearest = gap; hit = el; }
+  }
   if (!hit) {
     // A stray tap costs a point (never below zero), and says so where you tapped.
     const lost = game.score > 0;

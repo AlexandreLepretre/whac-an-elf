@@ -15,6 +15,7 @@ It is available in 12 languages: English, 中文, हिन्दी, Español, 
 
 - **3 lives.** An elf that pops up and goes back down without being tapped costs a life. A lost life breaks its heart with a burst of glitter.
 - **Stray taps cost a point.** Any tap that misses every elf takes one point off your score (never below 0).
+- **Generous targets.** The whole window counts as the elf, plus a margin around it (16 px for a finger, 6 px for a mouse), and an elf can be caught as soon as it starts to peek out. Where two windows' margins overlap, the nearest window wins.
 - **Elves arrive on a timer, not because of your taps.** Whacking an elf never brings the next one sooner. The wait before each new elf is random, within ±25% of the current level's average.
 - **Difficulty rises with every point and never stops.** Each point shortens every pop-up by 2.1% (down to a minimum of about half a second) and increases the spawn rate, adding the equivalent of one extra elf at a time for every 72 points. Sooner or later elves arrive faster than anyone can tap them.
 - Your best score is saved in your browser.
