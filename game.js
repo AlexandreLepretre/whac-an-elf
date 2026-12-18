@@ -18,7 +18,7 @@ const GLITTER = ['#ffcc00', '#e0a82e', '#ff5c8a', '#2aa9e0', '#3cbf6a', '#a56bd6
 const MAX_MISSES = 3;
 
 const game = {
-  running: false, score: 0, misses: 0, elves: [], sparks: [],
+  running: false, score: 0, misses: 0, elves: [], sparks: [], floaters: [],
   sinceSpawn: 0, lastWindow: -1, last: 0, frame: 0,
   best: +localStorage.getItem('elf-best') || 0,
 };
@@ -78,7 +78,7 @@ function renderCard() {
 document.addEventListener('languagechange', renderCard);
 
 function startGame() {
-  Object.assign(game, { running: true, score: 0, misses: 0, elves: [], sparks: [], sinceSpawn: 2000, last: performance.now() });
+  Object.assign(game, { running: true, score: 0, misses: 0, elves: [], sparks: [], floaters: [], sinceSpawn: 2000, last: performance.now() });
   $('card').hidden = true;
   $('hud').hidden = false;
   updateHud();
@@ -340,6 +340,20 @@ function burst(x, y) {
   }
 }
 
+// The little "−1" (or a faint ✕ when there was nothing to lose) that floats up from a stray tap.
+function drawFloater(ctx, f) {
+  const k = f.life / f.max;
+  ctx.save();
+  ctx.globalAlpha = (f.lost ? 1 : 0.7) * Math.min(1, 2 * (1 - k));
+  ctx.font = `800 ${f.lost ? 64 : 48}px Georgia, serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = '#fff';
+  const y = f.y - 70 * k;
+  ctx.strokeText(f.text, f.x, y);
+  ctx.fillStyle = f.lost ? '#d0132f' : '#8a8f98';
+  ctx.fillText(f.text, f.x, y);
+  ctx.restore();
+}
 function drawSpark(ctx, p) {
   const twinkle = 0.6 + 0.4 * Math.sin(p.life * 30 + p.spin);
   const r = p.size * (1 - p.life / p.max) * twinkle, thin = r * 0.25;
@@ -391,12 +405,15 @@ function tick(now) {
     p.vy += 900 * dt / 1000; p.vx *= 0.985;
   }
   game.sparks = game.sparks.filter(p => p.life < p.max);
+  for (const f of game.floaters) f.life += dt / 1000;
+  game.floaters = game.floaters.filter(f => f.life < f.max);
 
   gctx.clearRect(0, 0, W, H);
   game.elves.forEach(e => drawElf(gctx, e));
   game.sparks.forEach(p => drawSpark(gctx, p));
+  game.floaters.forEach(f => drawFloater(gctx, f));
 
-  if (game.running || game.sparks.length) game.frame = requestAnimationFrame(tick);
+  if (game.running || game.sparks.length || game.floaters.length) game.frame = requestAnimationFrame(tick);
 }
 
 // ---------- Input ----------
@@ -412,7 +429,13 @@ $('game').addEventListener('pointerdown', e => {
     return visible(el) > 0.25 &&
       x >= w.x - pad && x <= w.x + w.w + pad && y >= w.y - pad && y <= w.y + w.h + pad;
   });
-  if (!hit) return;
+  if (!hit) {
+    // A stray tap costs a point (never below zero), and says so where you tapped.
+    const lost = game.score > 0;
+    if (lost) { game.score--; updateHud(); }
+    game.floaters.push({ x, y, life: 0, max: 0.8, text: lost ? '−1' : '✕', lost });
+    return;
+  }
 
   const { x: cx, y: cy } = headCentre(hit);
   game.elves.splice(game.elves.indexOf(hit), 1);
