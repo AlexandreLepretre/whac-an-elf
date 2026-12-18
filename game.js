@@ -23,8 +23,13 @@ const game = {
   best: +localStorage.getItem('elf-best') || 0,
 };
 
-// Everything scales with this: 1 at the start, shrinking towards 0.45 as you score.
-const pace = () => Math.max(0.45, Math.pow(0.95, game.score));
+// Difficulty has no ceiling, so no game can last forever. Two things keep growing with the score:
+//  - speed: every elf's pop-up shrinks by 5% per point (towards its fixed minimum of ~0.55 s), and
+//  - crowd: the spawn rate keeps rising by one extra elf per lifetime for every 20 points.
+// Sooner or later new elves arrive faster than anyone can tap them, and the 3 strikes run out.
+const PACE_PER_POINT = 0.95;
+const POINTS_PER_EXTRA_ELF = 20;
+const pace = () => Math.pow(PACE_PER_POINT, game.score);
 const ease = t => t * t * (3 - 2 * t);
 
 // ---------- Mode switching ----------
@@ -101,10 +106,10 @@ function updateHud() {
 // ---------- Elves ----------
 // How long an elf stays visible, and how often a new one opens a window. Spawning is a pure
 // timer: it never looks at how many elves are showing or at whether you just whacked one.
-// The cadence is one elf per "lifetime" (so one at a time at the start, as before), shortened by
-// the pace, and by the number of simultaneous elves, which grows by 1 every 20 points (max 3).
+// The cadence is one elf per "lifetime" at the start (one at a time), and the lifetime itself
+// shrinks with the pace. The elves-per-lifetime figure grows smoothly with the score, with no cap.
 const lifetime = () => { const f = pace(); return (450 * f + 100) + (1400 * f + 350) + (350 * f + 100); };
-const spawnEvery = () => lifetime() / Math.min(3, 1 + Math.floor(game.score / 20));
+const spawnEvery = () => lifetime() / (1 + game.score / POINTS_PER_EXTRA_ELF);
 
 function spawn() {
   const taken = new Set(game.elves.map(e => e.index));
@@ -357,9 +362,9 @@ function tick(now) {
   if (game.running) {
     game.sinceSpawn += dt;
     const every = spawnEvery();
-    if (game.sinceSpawn >= every) {
-      if (spawn()) game.sinceSpawn -= every;     // keep the rhythm steady; if no window is free, try again next frame
-      else game.sinceSpawn = every;
+    for (let n = 0; n < 4 && game.sinceSpawn >= every; n++) {   // a very fast pace may need several per frame
+      if (spawn()) game.sinceSpawn -= every;     // keep the rhythm steady
+      else { game.sinceSpawn = every; break; }   // every window busy: try again next frame
     }
 
     for (const e of game.elves) {
