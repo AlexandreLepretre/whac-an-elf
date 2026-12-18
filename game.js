@@ -30,7 +30,7 @@ const game = {
 const PACE_PER_POINT = 0.97;
 // Each wait for the next elf is random: anywhere from (1 - SPAWN_JITTER) to (1 + SPAWN_JITTER) times
 // the level's average gap, so the average, and the difficulty, stay the same but it's less predictable.
-const SPAWN_JITTER = 0.4;
+const SPAWN_JITTER = 0.25;
 const gapFactor = () => 1 - SPAWN_JITTER + 2 * SPAWN_JITTER * Math.random();
 const POINTS_PER_EXTRA_ELF = 50;
 const pace = () => Math.pow(PACE_PER_POINT, game.score);
