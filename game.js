@@ -24,15 +24,15 @@ const game = {
 };
 
 // Difficulty has no ceiling, so no game can last forever. Two things keep growing with the score:
-//  - speed: every elf's pop-up shrinks by 3% per point (towards its fixed minimum of ~0.55 s), and
-//  - crowd: the spawn rate keeps rising by one extra elf per lifetime for every 50 points.
+//  - speed: every elf's pop-up shrinks by 2.5% per point (towards its fixed minimum of ~0.55 s), and
+//  - crowd: the spawn rate keeps rising by one extra elf per lifetime for every 60 points.
 // Sooner or later new elves arrive faster than anyone can tap them, and the 3 strikes run out.
-const PACE_PER_POINT = 0.97;
+const PACE_PER_POINT = 0.975;
 // Each wait for the next elf is random: anywhere from (1 - SPAWN_JITTER) to (1 + SPAWN_JITTER) times
 // the level's average gap, so the average, and the difficulty, stay the same but it's less predictable.
 const SPAWN_JITTER = 0.25;
 const gapFactor = () => 1 - SPAWN_JITTER + 2 * SPAWN_JITTER * Math.random();
-const POINTS_PER_EXTRA_ELF = 50;
+const POINTS_PER_EXTRA_ELF = 60;
 const pace = () => Math.pow(PACE_PER_POINT, game.score);
 const ease = t => t * t * (3 - 2 * t);
 
