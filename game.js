@@ -24,11 +24,11 @@ const game = {
 };
 
 // Difficulty has no ceiling, so no game can last forever. Two things keep growing with the score:
-//  - speed: every elf's pop-up shrinks by 5% per point (towards its fixed minimum of ~0.55 s), and
-//  - crowd: the spawn rate keeps rising by one extra elf per lifetime for every 20 points.
+//  - speed: every elf's pop-up shrinks by 3% per point (towards its fixed minimum of ~0.55 s), and
+//  - crowd: the spawn rate keeps rising by one extra elf per lifetime for every 50 points.
 // Sooner or later new elves arrive faster than anyone can tap them, and the 3 strikes run out.
-const PACE_PER_POINT = 0.95;
-const POINTS_PER_EXTRA_ELF = 20;
+const PACE_PER_POINT = 0.97;
+const POINTS_PER_EXTRA_ELF = 50;
 const pace = () => Math.pow(PACE_PER_POINT, game.score);
 const ease = t => t * t * (3 - 2 * t);
 
@@ -81,6 +81,7 @@ function startGame() {
   Object.assign(game, { running: true, score: 0, misses: 0, elves: [], sparks: [], floaters: [], sinceSpawn: 2000, last: performance.now() });
   $('card').hidden = true;
   $('hud').hidden = false;
+  resetLives();
   updateHud();
   game.frame = requestAnimationFrame(tick);
 }
@@ -100,7 +101,48 @@ function endGame() {
 
 function updateHud() {
   $('score').textContent = game.score;
-  $('lives').textContent = '❤️'.repeat(MAX_MISSES - game.misses) + '🖤'.repeat(game.misses);
+}
+
+// ---------- Lives ----------
+// Each life is its own heart. Losing one breaks it with a burst of glitter, then it goes away.
+function resetLives() {
+  $('lives').replaceChildren(...Array.from({ length: MAX_MISSES }, () =>
+    Object.assign(document.createElement('span'), { className: 'heart', textContent: '❤️' })));
+}
+
+function loseLife() {
+  const hearts = $('lives').querySelectorAll('.heart:not(.breaking)');
+  const heart = hearts[hearts.length - 1];
+  if (!heart) return;
+  heart.classList.add('breaking');
+  heart.textContent = '💔';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) heartGlitter(heart);
+  setTimeout(() => {
+    heart.classList.add('gone');
+    setTimeout(() => heart.remove(), 400);
+  }, 800);
+}
+
+// The same four-point sparkles as an elf's burst, as page-level particles so they show above the HUD.
+function heartGlitter(heart) {
+  const r = heart.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 34; i++) {
+    const angle = Math.random() * 2 * Math.PI, dist = 30 + Math.random() * 90;
+    const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist - 20;
+    const size = 7 + Math.random() * 12;
+    const spark = Object.assign(document.createElement('div'), { className: 'glitter-spark' });
+    Object.assign(spark.style, {
+      left: cx + 'px', top: cy + 'px', width: size + 'px', height: size + 'px',
+      background: GLITTER[Math.floor(Math.random() * GLITTER.length)],
+    });
+    document.body.append(spark);
+    spark.animate([
+      { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx * 0.8}px), calc(-50% + ${dy * 0.8}px)) scale(.8) rotate(120deg)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 70}px)) scale(.1) rotate(240deg)`, opacity: 0 },
+    ], { duration: 700 + Math.random() * 700, easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = () => spark.remove();
+  }
 }
 
 // ---------- Elves ----------
@@ -394,6 +436,7 @@ function tick(now) {
     game.elves = game.elves.filter(e => !e.done);
     if (escaped) {
       game.misses += escaped;
+      for (let i = 0; i < escaped; i++) loseLife();
       updateHud();
       if (game.misses >= MAX_MISSES) endGame();
     }
