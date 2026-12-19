@@ -48,6 +48,8 @@ button:disabled { opacity: .35; cursor: default; }
 button.primary { background: #c8102e; border-color: #c8102e; }
 button[aria-pressed="true"] { background: #f4efe4; color: #0b1437; }
 
+#hint { margin: 0; padding: 6px 16px; text-align: center; font-size: .95rem; color: #fff; background: #ffffff0d; border-bottom: 1px solid #ffffff14; text-wrap: balance; }
+body.playing #hint { display: none; }
 main { flex: 1; display: flex; min-height: 0; }
 
 .toolbox {
@@ -243,3 +245,7 @@ button, input { touch-action: manipulation; }
   .grid button { padding: 3px 0; font-size: 1rem; }
   .palette { gap: 4px; }
 }
+
+/* Slimmer instructions on phones, especially in landscape where height is scarce */
+@media (max-width: 700px) { #hint { padding: 4px 10px; font-size: .8rem; line-height: 1.25; } }
+@media (orientation: landscape) and (max-height: 520px) { #hint { padding: 2px 10px; font-size: .75rem; } }
