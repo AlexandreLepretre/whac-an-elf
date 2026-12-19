@@ -25,7 +25,7 @@ header {
   border-bottom: 1px solid #ffffff1f;
 }
 
-h1 .mode { font: 400 .8rem system-ui, sans-serif; color: #fff; opacity: .7; text-shadow: none; white-space: nowrap; margin-inline-start: .35em; }
+h1 .mode { font: 500 .95rem system-ui, sans-serif; color: #fff; opacity: 1; text-shadow: none; white-space: nowrap; margin-inline-start: .4em; text-transform: capitalize; }
 h1 .by { display: block; font: 400 .72rem system-ui, sans-serif; color: #fff; opacity: .6; text-shadow: none; letter-spacing: .02em; }
 body.playing h1 .mode { display: none; }
 h1 { font: 700 1.6rem Georgia, serif; color: #ffd24a; text-shadow: 0 2px 0 #7a1020; text-wrap: balance; }
