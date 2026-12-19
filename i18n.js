@@ -52,7 +52,7 @@ const STRINGS = {
   zh: {
     game: '瓦克-安-艾尔夫',
     mode: '工作室模式',
-    by: '作者：Lianne',
+    by: '作者：莉安',
     'toolbox': '工具箱',
     'back': '← 返回绘画',
     'undo': '↶ 撤销', 'undo.title': '撤销 (Ctrl/⌘+Z)',
@@ -84,7 +84,7 @@ const STRINGS = {
   hi: {
     game: 'व्हैक-ऐन-एल्फ',
     mode: 'स्टूडियो मोड',
-    by: 'Lianne द्वारा',
+    by: 'लियान द्वारा',
     'toolbox': 'टूलबॉक्स',
     'back': '← पेंटिंग पर वापस',
     'undo': '↶ पूर्ववत करें', 'undo.title': 'पूर्ववत करें (Ctrl/⌘+Z)',
@@ -180,7 +180,7 @@ const STRINGS = {
   ar: {
     game: 'واك-أن-إلف',
     mode: 'وضع الاستوديو',
-    by: 'بواسطة Lianne',
+    by: 'بواسطة ليان',
     'toolbox': 'صندوق الأدوات',
     'back': '→ العودة إلى الرسم',
     'undo': '↷ تراجع', 'undo.title': 'تراجع (Ctrl/⌘+Z)',
@@ -212,7 +212,7 @@ const STRINGS = {
   bn: {
     game: 'হোয়াক-অ্যান-এল্ফ',
     mode: 'স্টুডিও মোড',
-    by: 'Lianne-এর তৈরি',
+    by: 'লিয়ান-এর তৈরি',
     'toolbox': 'টুলবক্স',
     'back': '← আঁকায় ফিরে যান',
     'undo': '↶ আগের অবস্থায়', 'undo.title': 'আগের অবস্থায় ফিরুন (Ctrl/⌘+Z)',
@@ -276,7 +276,7 @@ const STRINGS = {
   ru: {
     game: 'Вак-Эн-Эльф',
     mode: 'Режим Студии',
-    by: 'автор: Lianne',
+    by: 'автор: Лианн',
     'toolbox': 'Панель инструментов',
     'back': '← Вернуться к рисованию',
     'undo': '↶ Отменить', 'undo.title': 'Отменить (Ctrl/⌘+Z)',
@@ -308,7 +308,7 @@ const STRINGS = {
   ur: {
     game: 'واک-ان-ایلف',
     mode: 'اسٹوڈیو موڈ',
-    by: 'از Lianne',
+    by: 'از لیان',
     'toolbox': 'ٹول باکس',
     'back': '→ واپس پینٹنگ پر',
     'undo': '↷ واپس', 'undo.title': 'واپس کریں (Ctrl/⌘+Z)',
@@ -340,7 +340,7 @@ const STRINGS = {
   ko: {
     game: '왝-언-엘프',
     mode: '스튜디오 모드',
-    by: '제작: Lianne',
+    by: '제작: 리안',
     'toolbox': '도구 상자',
     'back': '← 그림으로 돌아가기',
     'undo': '↶ 되돌리기', 'undo.title': '되돌리기 (Ctrl/⌘+Z)',
@@ -372,7 +372,7 @@ const STRINGS = {
   ja: {
     game: 'ワック・アン・エルフ',
     mode: 'スタジオモード',
-    by: '作者：Lianne',
+    by: '作者：リアン',
     'toolbox': 'ツールボックス',
     'back': '← ぬり絵にもどる',
     'undo': '↶ 元に戻す', 'undo.title': '元に戻す (Ctrl/⌘+Z)',
