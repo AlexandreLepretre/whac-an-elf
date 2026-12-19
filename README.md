@@ -1,6 +1,6 @@
 # Whac-An-Elf 🎄
 
-Whac-a-mole with Christmas elves. First paint an advent calendar, then tap the elves popping out of its windows. They get faster and more numerous the more you catch, and there is no ceiling, so every game ends sooner or later.
+Whac-a-mole with Christmas elves, by Lianne. First paint an advent calendar, then tap the elves popping out of its windows. They get faster and more numerous the more you catch, and there is no ceiling, so every game ends sooner or later.
 
 **Play it:** https://alexandrelepretre.github.io/whac-an-elf/ (works on phones, tablets and desktops)
 

@@ -20,6 +20,7 @@ const STRINGS = {
   en: {
     game: 'Whac-An-Elf',
     mode: 'studio mode',
+    by: 'by Lianne',
     'toolbox': 'Toolbox',
     'back': '← Back to painting',
     'undo': '↶ Undo', 'undo.title': 'Undo (Ctrl/⌘+Z)',
@@ -51,6 +52,7 @@ const STRINGS = {
   zh: {
     game: '瓦克-安-艾尔夫',
     mode: '工作室模式',
+    by: '作者：Lianne',
     'toolbox': '工具箱',
     'back': '← 返回绘画',
     'undo': '↶ 撤销', 'undo.title': '撤销 (Ctrl/⌘+Z)',
@@ -82,6 +84,7 @@ const STRINGS = {
   hi: {
     game: 'व्हैक-ऐन-एल्फ',
     mode: 'स्टूडियो मोड',
+    by: 'Lianne द्वारा',
     'toolbox': 'टूलबॉक्स',
     'back': '← पेंटिंग पर वापस',
     'undo': '↶ पूर्ववत करें', 'undo.title': 'पूर्ववत करें (Ctrl/⌘+Z)',
@@ -113,6 +116,7 @@ const STRINGS = {
   es: {
     game: 'Whac-An-Elf',
     mode: 'modo estudio',
+    by: 'por Lianne',
     'toolbox': 'Herramientas',
     'back': '← Volver a pintar',
     'undo': '↶ Deshacer', 'undo.title': 'Deshacer (Ctrl/⌘+Z)',
@@ -144,6 +148,7 @@ const STRINGS = {
   fr: {
     game: 'Whac-An-Elf',
     mode: 'mode atelier',
+    by: 'par Lianne',
     'toolbox': 'Boîte à outils',
     'back': '← Retour à la peinture',
     'undo': '↶ Annuler', 'undo.title': 'Annuler (Ctrl/⌘+Z)',
@@ -175,6 +180,7 @@ const STRINGS = {
   ar: {
     game: 'واك-أن-إلف',
     mode: 'وضع الاستوديو',
+    by: 'بواسطة Lianne',
     'toolbox': 'صندوق الأدوات',
     'back': '→ العودة إلى الرسم',
     'undo': '↷ تراجع', 'undo.title': 'تراجع (Ctrl/⌘+Z)',
@@ -206,6 +212,7 @@ const STRINGS = {
   bn: {
     game: 'হোয়াক-অ্যান-এল্ফ',
     mode: 'স্টুডিও মোড',
+    by: 'Lianne-এর তৈরি',
     'toolbox': 'টুলবক্স',
     'back': '← আঁকায় ফিরে যান',
     'undo': '↶ আগের অবস্থায়', 'undo.title': 'আগের অবস্থায় ফিরুন (Ctrl/⌘+Z)',
@@ -237,6 +244,7 @@ const STRINGS = {
   pt: {
     game: 'Whac-An-Elf',
     mode: 'modo estúdio',
+    by: 'por Lianne',
     'toolbox': 'Caixa de ferramentas',
     'back': '← Voltar a pintar',
     'undo': '↶ Desfazer', 'undo.title': 'Desfazer (Ctrl/⌘+Z)',
@@ -268,6 +276,7 @@ const STRINGS = {
   ru: {
     game: 'Вак-Эн-Эльф',
     mode: 'режим студии',
+    by: 'автор: Lianne',
     'toolbox': 'Панель инструментов',
     'back': '← Вернуться к рисованию',
     'undo': '↶ Отменить', 'undo.title': 'Отменить (Ctrl/⌘+Z)',
@@ -299,6 +308,7 @@ const STRINGS = {
   ur: {
     game: 'واک-ان-ایلف',
     mode: 'اسٹوڈیو موڈ',
+    by: 'از Lianne',
     'toolbox': 'ٹول باکس',
     'back': '→ واپس پینٹنگ پر',
     'undo': '↷ واپس', 'undo.title': 'واپس کریں (Ctrl/⌘+Z)',
@@ -330,6 +340,7 @@ const STRINGS = {
   ko: {
     game: '왝-언-엘프',
     mode: '스튜디오 모드',
+    by: '제작: Lianne',
     'toolbox': '도구 상자',
     'back': '← 그림으로 돌아가기',
     'undo': '↶ 되돌리기', 'undo.title': '되돌리기 (Ctrl/⌘+Z)',
@@ -361,6 +372,7 @@ const STRINGS = {
   ja: {
     game: 'ワック・アン・エルフ',
     mode: 'スタジオモード',
+    by: '作者：Lianne',
     'toolbox': 'ツールボックス',
     'back': '← ぬり絵にもどる',
     'undo': '↶ 元に戻す', 'undo.title': '元に戻す (Ctrl/⌘+Z)',
