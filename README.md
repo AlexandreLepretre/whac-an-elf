@@ -4,7 +4,7 @@ Whac-a-mole with Christmas elves, by Lianne. First paint an advent calendar, the
 
 **Play it:** https://alexandrelepretre.github.io/whac-an-elf/ (works on phones, tablets and desktops)
 
-It is available in 12 languages: English, 中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو, 한국어 and 日本語. It starts in your browser's language, and the selector at the top overrides it (your choice is remembered).
+It is available in 18 languages: English first, then, alphabetically, العربية, বাংলা, 中文, Nederlands, Français, Deutsch, हिन्दी, Italiano, 日本語, 한국어, Polski, Português, Русский, Español, Svenska, Українська and اردو. It starts in your browser's language, and the selector at the top overrides it (your choice is remembered).
 
 ## How to play
 

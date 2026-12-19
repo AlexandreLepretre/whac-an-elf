@@ -65,7 +65,8 @@ main { flex: 1; display: flex; min-height: 0; }
 
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .grid button { padding: 6px 0; font-size: 1.2rem; display: flex; flex-direction: column; align-items: center; }
-.grid span { font-size: .65rem; }
+.grid span { font-size: .65rem; max-width: 100%; text-align: center; hyphens: auto; overflow-wrap: break-word; }
+.grid button { min-width: 0; }
 
 .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px; }
 .palette button { aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid #ffffff40; }
