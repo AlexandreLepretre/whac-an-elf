@@ -19,7 +19,7 @@ const LANGUAGES = [
 const STRINGS = {
   en: {
     game: 'Whac-An-Elf',
-    title: 'Whac-An-Elf (studio mode)',
+    mode: 'studio mode',
     'toolbox': 'Toolbox',
     'back': '← Back to painting',
     'undo': '↶ Undo', 'undo.title': 'Undo (Ctrl/⌘+Z)',
@@ -50,7 +50,7 @@ const STRINGS = {
   },
   zh: {
     game: '瓦克-安-艾尔夫',
-    title: '瓦克-安-艾尔夫（工作室模式）',
+    mode: '工作室模式',
     'toolbox': '工具箱',
     'back': '← 返回绘画',
     'undo': '↶ 撤销', 'undo.title': '撤销 (Ctrl/⌘+Z)',
@@ -81,7 +81,7 @@ const STRINGS = {
   },
   hi: {
     game: 'व्हैक-ऐन-एल्फ',
-    title: 'व्हैक-ऐन-एल्फ (स्टूडियो मोड)',
+    mode: 'स्टूडियो मोड',
     'toolbox': 'टूलबॉक्स',
     'back': '← पेंटिंग पर वापस',
     'undo': '↶ पूर्ववत करें', 'undo.title': 'पूर्ववत करें (Ctrl/⌘+Z)',
@@ -112,7 +112,7 @@ const STRINGS = {
   },
   es: {
     game: 'Whac-An-Elf',
-    title: 'Whac-An-Elf (modo estudio)',
+    mode: 'modo estudio',
     'toolbox': 'Herramientas',
     'back': '← Volver a pintar',
     'undo': '↶ Deshacer', 'undo.title': 'Deshacer (Ctrl/⌘+Z)',
@@ -143,7 +143,7 @@ const STRINGS = {
   },
   fr: {
     game: 'Whac-An-Elf',
-    title: 'Whac-An-Elf (mode atelier)',
+    mode: 'mode atelier',
     'toolbox': 'Boîte à outils',
     'back': '← Retour à la peinture',
     'undo': '↶ Annuler', 'undo.title': 'Annuler (Ctrl/⌘+Z)',
@@ -174,7 +174,7 @@ const STRINGS = {
   },
   ar: {
     game: 'واك-أن-إلف',
-    title: 'واك-أن-إلف (وضع الاستوديو)',
+    mode: 'وضع الاستوديو',
     'toolbox': 'صندوق الأدوات',
     'back': '→ العودة إلى الرسم',
     'undo': '↷ تراجع', 'undo.title': 'تراجع (Ctrl/⌘+Z)',
@@ -205,7 +205,7 @@ const STRINGS = {
   },
   bn: {
     game: 'হোয়াক-অ্যান-এল্ফ',
-    title: 'হোয়াক-অ্যান-এল্ফ (স্টুডিও মোড)',
+    mode: 'স্টুডিও মোড',
     'toolbox': 'টুলবক্স',
     'back': '← আঁকায় ফিরে যান',
     'undo': '↶ আগের অবস্থায়', 'undo.title': 'আগের অবস্থায় ফিরুন (Ctrl/⌘+Z)',
@@ -236,7 +236,7 @@ const STRINGS = {
   },
   pt: {
     game: 'Whac-An-Elf',
-    title: 'Whac-An-Elf (modo estúdio)',
+    mode: 'modo estúdio',
     'toolbox': 'Caixa de ferramentas',
     'back': '← Voltar a pintar',
     'undo': '↶ Desfazer', 'undo.title': 'Desfazer (Ctrl/⌘+Z)',
@@ -267,7 +267,7 @@ const STRINGS = {
   },
   ru: {
     game: 'Вак-Эн-Эльф',
-    title: 'Вак-Эн-Эльф (режим студии)',
+    mode: 'режим студии',
     'toolbox': 'Панель инструментов',
     'back': '← Вернуться к рисованию',
     'undo': '↶ Отменить', 'undo.title': 'Отменить (Ctrl/⌘+Z)',
@@ -298,7 +298,7 @@ const STRINGS = {
   },
   ur: {
     game: 'واک-ان-ایلف',
-    title: 'واک-ان-ایلف (اسٹوڈیو موڈ)',
+    mode: 'اسٹوڈیو موڈ',
     'toolbox': 'ٹول باکس',
     'back': '→ واپس پینٹنگ پر',
     'undo': '↷ واپس', 'undo.title': 'واپس کریں (Ctrl/⌘+Z)',
@@ -329,7 +329,7 @@ const STRINGS = {
   },
   ko: {
     game: '왝-언-엘프',
-    title: '왝-언-엘프 (스튜디오 모드)',
+    mode: '스튜디오 모드',
     'toolbox': '도구 상자',
     'back': '← 그림으로 돌아가기',
     'undo': '↶ 되돌리기', 'undo.title': '되돌리기 (Ctrl/⌘+Z)',
@@ -360,7 +360,7 @@ const STRINGS = {
   },
   ja: {
     game: 'ワック・アン・エルフ',
-    title: 'ワック・アン・エルフ（スタジオモード）',
+    mode: 'スタジオモード',
     'toolbox': 'ツールボックス',
     'back': '← ぬり絵にもどる',
     'undo': '↶ 元に戻す', 'undo.title': '元に戻す (Ctrl/⌘+Z)',

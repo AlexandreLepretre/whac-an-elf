@@ -37,18 +37,10 @@ const pace = () => Math.pow(PACE_PER_POINT, game.score);
 const ease = t => t * t * (3 - 2 * t);
 
 // ---------- Mode switching ----------
-// Studio mode shows "Whac-An-Elf (studio mode)"; while playing it is just "Whac-An-Elf".
-function setAppTitle(key) {
-  const h1 = $('app-title');
-  h1.dataset.i18n = key;
-  h1.textContent = t(key);
-}
-
 function enterGame() {
   writeSave();
   snow.start();
   document.body.classList.add('playing');
-  setAppTitle('game');
   $('back').hidden = false;
   showCard(() => ({ brand: true, title: t('start.title'), text: t('start.text'), button: t('start.button') }));
 }
@@ -59,7 +51,6 @@ function leaveGame() {
   gctx.clearRect(0, 0, W, H);
   snow.stop();
   document.body.classList.remove('playing');
-  setAppTitle('title');
   $('back').hidden = true;
   $('hud').hidden = $('card').hidden = true;
 }
