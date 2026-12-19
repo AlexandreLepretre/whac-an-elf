@@ -19,7 +19,7 @@ const LANGUAGES = [
 const STRINGS = {
   en: {
     game: 'Whac-An-Elf',
-    mode: 'studio mode',
+    mode: 'Studio Mode',
     by: 'by Lianne',
     'toolbox': 'Toolbox',
     'back': '← Back to painting',
@@ -115,7 +115,7 @@ const STRINGS = {
   },
   es: {
     game: 'Whac-An-Elf',
-    mode: 'modo estudio',
+    mode: 'Modo Estudio',
     by: 'por Lianne',
     'toolbox': 'Herramientas',
     'back': '← Volver a pintar',
@@ -147,7 +147,7 @@ const STRINGS = {
   },
   fr: {
     game: 'Whac-An-Elf',
-    mode: 'mode atelier',
+    mode: 'Mode Atelier',
     by: 'par Lianne',
     'toolbox': 'Boîte à outils',
     'back': '← Retour à la peinture',
@@ -243,7 +243,7 @@ const STRINGS = {
   },
   pt: {
     game: 'Whac-An-Elf',
-    mode: 'modo estúdio',
+    mode: 'Modo Estúdio',
     by: 'por Lianne',
     'toolbox': 'Caixa de ferramentas',
     'back': '← Voltar a pintar',
@@ -275,7 +275,7 @@ const STRINGS = {
   },
   ru: {
     game: 'Вак-Эн-Эльф',
-    mode: 'режим студии',
+    mode: 'Режим Студии',
     by: 'автор: Lianne',
     'toolbox': 'Панель инструментов',
     'back': '← Вернуться к рисованию',
